@@ -45,6 +45,8 @@ String? get selfUpdateSuffix => resolveSelfUpdateSuffix();
 // The names follow the release matrix in .github/workflows/build.yaml.
 String? selfUpdateAssetSuffix(Abi abi, {required bool windowsInstalled}) {
   return switch (abi) {
+    Abi.macosArm64 => 'macos-arm64.dmg',
+    Abi.macosX64 => 'macos-amd64.dmg',
     Abi.androidArm64 => 'android-arm64-v8a.apk',
     Abi.androidArm => 'android-armeabi-v7a.apk',
     Abi.androidX64 => 'android-x86_64.apk',
@@ -60,7 +62,10 @@ String releaseAssetName(String tag, String suffix) {
 }
 
 Uri releaseAssetUri(String tag, String name) {
-  return Uri.https('github.com', '/$repository/releases/download/$tag/$name');
+  return Uri.https(
+    'gitee.com',
+    '/$updateRepository/releases/download/$tag/$name',
+  );
 }
 
 final _checksumLine = RegExp(r'^([0-9a-fA-F]{64}) [ *](?:\./)?(.+)$');

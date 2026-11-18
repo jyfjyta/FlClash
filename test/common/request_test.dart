@@ -91,12 +91,12 @@ void main() {
 
   group('latestRelease', () {
     Request requestAnswering(Map<String, ResponseBody Function()> byHost) {
-      return Request()..dio.httpClientAdapter = _HostAdapter(byHost);
+      return Request()..releaseDio.httpClientAdapter = _HostAdapter(byHost);
     }
 
     test('reads the release from the API', () async {
       final request = requestAnswering({
-        'api.github.com': () => ResponseBody.fromString(
+        'gitee.com': () => ResponseBody.fromString(
           '{"tag_name":"v1.2.3","body":"notes"}',
           200,
           headers: {
@@ -111,33 +111,24 @@ void main() {
       });
     });
 
-    test(
-      'falls back to the release page when the API is rate limited',
-      () async {
-        final request = requestAnswering({
-          'api.github.com': () => ResponseBody.fromString('{}', 403),
-          'github.com': () => ResponseBody.fromString(
-            '',
-            302,
-            headers: {
-              HttpHeaders.locationHeader: [
-                'https://github.com/owner/repo/releases/tag/v1.2.4',
-              ],
-            },
-          ),
-        });
-
-        expect(await request.latestRelease(), {'tag_name': 'v1.2.4'});
-      },
-    );
-
-    test('fails instead of answering when neither endpoint does', () async {
+    test('reports an unavailable release', () async {
       final request = requestAnswering({
-        'api.github.com': () => ResponseBody.fromString('{}', 403),
-        'github.com': () => ResponseBody.fromString('', 503),
+        'gitee.com': () => ResponseBody.fromString('{}', 404),
       });
-
       await expectLater(request.latestRelease(), throwsA(isA<DioException>()));
+    });
+
+    test('rejects malformed release metadata', () async {
+      final request = requestAnswering({
+        'gitee.com': () => ResponseBody.fromString(
+          '{}',
+          200,
+          headers: {
+            Headers.contentTypeHeader: [Headers.jsonContentType],
+          },
+        ),
+      });
+      await expectLater(request.latestRelease(), throwsFormatException);
     });
   });
 
@@ -156,9 +147,9 @@ void main() {
     Request requestServing(String sums, List<int> asset) {
       return Request()
         ..releaseDio.httpClientAdapter = _PathAdapter({
-          '/$repository/releases/download/v1.2.3/SHA256SUMS': () =>
+          '/$updateRepository/releases/download/v1.2.3/SHA256SUMS': () =>
               ResponseBody.fromString(sums, 200),
-          '/$repository/releases/download/v1.2.3/$name': () =>
+          '/$updateRepository/releases/download/v1.2.3/$name': () =>
               ResponseBody.fromBytes(asset, 200),
         });
     }

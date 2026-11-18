@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:fl_clash/common/request.dart';
+import 'package:fl_clash/common/proxycheck_request.dart';
 import 'package:fl_clash/common/service_probe.dart';
 import 'package:fl_clash/common/task_pool.dart';
 import 'config.dart';
@@ -39,25 +40,13 @@ final proxyReportProvider = FutureProvider.autoDispose
       final token = CancelToken();
       ref.onDispose(token.cancel);
       final key = await ref.read(proxyCheckKeyLoaderProvider)();
-      final response = await request.releaseDio
-          .get<String>(
-            Uri.https('proxycheck.io', '/v3/$ip').toString(),
-            queryParameters: {if (key.isNotEmpty) 'key': key},
-            cancelToken: token,
-            options: Options(
-              responseType: ResponseType.plain,
-              followRedirects: false,
-              receiveTimeout: const Duration(seconds: 10),
-              validateStatus: (_) => true,
-            ),
-          )
-          .timeout(
-            const Duration(seconds: 12),
-            onTimeout: () {
-              token.cancel();
-              throw const ReportFailure(null);
-            },
-          );
+      final response = await proxyCheckGet(
+        request.releaseDio,
+        Uri.https('proxycheck.io', '/v3/$ip').toString(),
+        key,
+        cancelToken: token,
+        timeout: const Duration(seconds: 12),
+      );
       if (response.statusCode != 200) throw ReportFailure(response.statusCode);
       final body = jsonDecode(response.data ?? '') as Map<String, dynamic>;
       if (!['ok', 'warning'].contains(body['status']) ||

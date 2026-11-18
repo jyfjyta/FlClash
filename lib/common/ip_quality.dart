@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:fl_clash/common/proxycheck_request.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/models/models.dart';
@@ -186,18 +187,24 @@ Future<_Answer> _query(
   Duration timeout,
   String? key,
 ) async {
-  final response = await dio
-      .get<String>(
-        _urlOf(source, ip),
-        queryParameters: key == null ? null : {'key': key},
-        cancelToken: cancelToken,
-        options: Options(
-          followRedirects: key == null,
-          responseType: ResponseType.plain,
-          validateStatus: (_) => true,
-        ),
-      )
-      .timeout(timeout);
+  final response = source == IpQualitySource.proxyCheck && key != null
+      ? await proxyCheckGet(
+          dio,
+          _urlOf(source, ip),
+          key,
+          cancelToken: cancelToken,
+          timeout: timeout,
+        )
+      : await dio
+            .get<String>(
+              _urlOf(source, ip),
+              cancelToken: cancelToken,
+              options: Options(
+                responseType: ResponseType.plain,
+                validateStatus: (_) => true,
+              ),
+            )
+            .timeout(timeout);
   if (response.statusCode == HttpStatus.tooManyRequests) {
     throw const _SourceFailure(IpQualitySourceStatus.rateLimited);
   }

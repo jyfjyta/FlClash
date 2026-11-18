@@ -182,7 +182,9 @@ class CommonAction extends _$CommonAction {
 
   void _openReleasePage() {
     unawaited(
-      launchUrl(Uri.parse('https://github.com/$repository/releases/latest')),
+      launchUrl(
+        Uri.parse('https://gitee.com/$updateRepository/releases/latest'),
+      ),
     );
   }
 
@@ -275,6 +277,13 @@ class CommonAction extends _$CommonAction {
       final status = await app?.installPackage(download.path);
       await clearUpdateDownloads();
       if (status != null && packageInstallFailed(status)) {
+        await _showUpdateFailure(currentAppLocalizations.updateInstallFailed);
+      }
+      return;
+    }
+    if (system.isMacOS) {
+      final result = await Process.run('/usr/bin/open', [download.path]);
+      if (result.exitCode != 0) {
         await _showUpdateFailure(currentAppLocalizations.updateInstallFailed);
       }
       return;
