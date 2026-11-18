@@ -310,9 +310,12 @@ class ProxiesAction extends _$ProxiesAction {
   }
 
   Future<void> proxyDelayTest(Proxy proxy, [String? testUrl]) {
-    return _runDelayTests([
-      (proxies: [proxy], testUrl: testUrl),
-    ]);
+    return Future.wait([
+      _runDelayTests([
+        (proxies: [proxy], testUrl: testUrl),
+      ]),
+      ref.read(nodeReportsProvider.notifier).check(proxy.name),
+    ]).then((_) {});
   }
 
   Future<void> delayTest(List<Proxy> proxies, [String? testUrl]) async {
@@ -343,10 +346,14 @@ class ProxiesAction extends _$ProxiesAction {
       final query = SearchQuery(
         matchSearch ? ref.read(queryProvider(QueryTag.proxies)) : '',
       );
-      await delayTest(
-        group.all.whereMatches(query, (proxy) => proxy.searchFields).toList(),
-        group.testUrl,
-      );
+      final proxies = group.all
+          .whereMatches(query, (proxy) => proxy.searchFields)
+          .toList();
+      final checks = ref.read(nodeReportsProvider.notifier);
+      await Future.wait([
+        delayTest(proxies, group.testUrl),
+        for (final proxy in proxies) checks.check(proxy.name),
+      ]);
     } finally {
       testing.stop(groupName);
     }

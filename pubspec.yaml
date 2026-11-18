@@ -74,6 +74,7 @@ dependencies:
     path: plugins/prism_ui
   setup:
     path: plugins/setup
+  timezone: ^0.11.2
 dev_dependencies:
   flutter_test:
     sdk: flutter

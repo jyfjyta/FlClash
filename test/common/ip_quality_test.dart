@@ -74,6 +74,7 @@ class _Adapter implements HttpClientAdapter {
 ({_Adapter adapter, Future<IpQuality> result}) _lookup(
   Map<String, _Reply> replies, {
   Duration timeout = const Duration(seconds: 8),
+  String? key,
   Duration hedge = const Duration(seconds: 1),
 }) {
   final adapter = _Adapter(replies);
@@ -87,6 +88,7 @@ class _Adapter implements HttpClientAdapter {
       cancelToken: CancelToken(),
       timeout: timeout,
       hedge: hedge,
+      account: key == null ? null : (key: key, client: dio),
     ),
   );
 }
@@ -180,6 +182,7 @@ void main() {
             'organisation': 'Example Business',
             'type': 'Business',
           },
+          'location': {'country_name': 'Japan', 'city_name': 'Tokyo'},
           'detections': {
             'proxy': false,
             'vpn': true,
@@ -195,6 +198,8 @@ void main() {
         type: IpType.business,
         organization: 'Example Business',
         asn: 64504,
+        location: 'Japan · Tokyo',
+        riskScore: 0,
         isVpn: true,
       ),
     ),
@@ -229,6 +234,30 @@ void main() {
       expect(await lookup.result, expected);
     });
   }
+
+  test('uses the account before trying public providers', () async {
+    final lookup = _lookup({
+      'proxycheck.io': _ok(samples[IpQualitySource.proxyCheck]!.$1),
+    }, key: 'test-key');
+    expect((await lookup.result).source, IpQualitySource.proxyCheck);
+    final uri = lookup.adapter.requested.single;
+    expect(uri.host, 'proxycheck.io');
+    expect(uri.queryParameters['key'], 'test-key');
+  });
+
+  test('falls back after a quota error without forwarding the key', () async {
+    final lookup = _lookup({
+      'proxycheck.io': _status(429),
+      'ident.me': _ok(samples[IpQualitySource.identMe]!.$1),
+    }, key: 'test-key');
+    expect((await lookup.result).source, IpQualitySource.identMe);
+    final urls = lookup.adapter.requested;
+    expect(urls.first.host, 'proxycheck.io');
+    expect(
+      urls.skip(1).every((u) => !u.queryParameters.containsKey('key')),
+      isTrue,
+    );
+  });
 
   test('looks up the target address instead of the caller', () async {
     final lookup = _lookup({});

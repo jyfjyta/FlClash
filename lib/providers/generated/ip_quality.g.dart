@@ -9,6 +9,54 @@ part of '../ip_quality.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 
+@ProviderFor(proxyCheckKeyLoader)
+final proxyCheckKeyLoaderProvider = ProxyCheckKeyLoaderProvider._();
+
+final class ProxyCheckKeyLoaderProvider
+    extends
+        $FunctionalProvider<
+          Future<String> Function(),
+          Future<String> Function(),
+          Future<String> Function()
+        >
+    with $Provider<Future<String> Function()> {
+  ProxyCheckKeyLoaderProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'proxyCheckKeyLoaderProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$proxyCheckKeyLoaderHash();
+
+  @$internal
+  @override
+  $ProviderElement<Future<String> Function()> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  Future<String> Function() create(Ref ref) {
+    return proxyCheckKeyLoader(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(Future<String> Function() value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<Future<String> Function()>(value),
+    );
+  }
+}
+
+String _$proxyCheckKeyLoaderHash() =>
+    r'16fe8b348e2e5f8d4e342bf85a648dbc29d46678';
+
 @ProviderFor(ipQualityFailureCooldown)
 final ipQualityFailureCooldownProvider = IpQualityFailureCooldownProvider._();
 
@@ -151,7 +199,7 @@ final class IpQualityProvider
   }
 }
 
-String _$ipQualityHash() => r'120254d66bea59cae892cd3dcc86ad651c22b3c2';
+String _$ipQualityHash() => r'1d356aaf460d99d1d9a23bd67f4f39a5a546da21';
 
 /// Invalidating skips the stored record and asks the sources again.
 

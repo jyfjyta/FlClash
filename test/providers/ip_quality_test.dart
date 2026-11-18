@@ -77,6 +77,7 @@ void main() {
     request.dio.httpClientAdapter = adapter;
     final container = ProviderContainer(
       overrides: [
+        proxyCheckKeyLoaderProvider.overrideWithValue(() async => ''),
         ipQualityFailureCooldownProvider.overrideWithValue(_cooldown),
         if (maxAge != null) ipQualityMaxAgeProvider.overrideWithValue(maxAge),
       ],

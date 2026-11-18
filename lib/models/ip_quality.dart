@@ -12,6 +12,8 @@ abstract class IpQuality with _$IpQuality {
     required IpType type,
     String? organization,
     int? asn,
+    int? riskScore,
+    String? location,
     @Default(false) bool isProxy,
     @Default(false) bool isVpn,
     @Default(false) bool isTor,

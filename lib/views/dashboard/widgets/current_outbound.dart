@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:fl_clash/common/common.dart';
+import 'package:fl_clash/features/ip_quality/organization_name.dart';
 import 'package:fl_clash/common/service_probe.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/features/features.dart';
@@ -604,7 +605,8 @@ class _Cells extends StatelessWidget {
   Widget build(BuildContext context) {
     final appLocalizations = context.appLocalizations;
     final organization = switch (quality) {
-      IpQuality(organization: final name?) when name.isNotEmpty => name,
+      IpQuality(organization: final name?) when name.isNotEmpty =>
+        organizationDisplayName(context, name),
       IpQuality(asn: final asn?) => 'AS$asn',
       _ => null,
     };

@@ -19,6 +19,8 @@ double getItemHeight(ProxyCardType proxyCardType) {
   final measure = globalState.measure;
   final baseHeight =
       16 +
+      measure.textHeight(AppTextStyle.caption2) +
+      4 +
       measure.textHeight(AppTextStyle.subheadline) * 2 +
       measure.textHeight(AppTextStyle.footnote) +
       8 +

@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/models/models.dart';
 
@@ -27,25 +28,60 @@ typedef _Answer = ({IpQuality quality, bool inferred});
 
 /// A later wave only starts while the earlier ones are still unanswered, so
 /// the sources with the tightest free quotas are asked last and rarely.
-const _waves = [
+const _otherSources = [
   [IpQualitySource.identMe, IpQualitySource.ipApiCom, IpQualitySource.ipQuery],
   [IpQualitySource.ipLocate],
   [IpQualitySource.ipApiIs],
-  [IpQualitySource.proxyCheck],
 ];
+
+typedef ProxyCheckAccount = ({String key, Dio client});
+
+Future<String> readProxyCheckKey() async {
+  if (Platform.isAndroid) {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString('proxycheck_api_key')?.trim() ?? '';
+  }
+  final key = Platform.environment['PROXYCHECK_API_KEY']?.trim() ?? '';
+  final home = Platform.environment['HOME'];
+  if (key.isNotEmpty || !Platform.isMacOS || home == null) {
+    return key;
+  }
+  try {
+    return (await File(
+      '$home/.config/flclash/proxycheck.key',
+    ).readAsString()).trim();
+  } on FileSystemException {
+    return '';
+  }
+}
 
 Future<IpQuality> lookupIpQuality(
   Dio dio,
   String ip, {
   required CancelToken cancelToken,
+  ProxyCheckAccount? account,
   Duration timeout = const Duration(seconds: 8),
   Duration hedge = const Duration(seconds: 1),
 }) {
-  return _Lookup(dio, ip, cancelToken, timeout, hedge).run();
+  return _Lookup(dio, ip, cancelToken, timeout, hedge, account).run();
 }
 
 class _Lookup {
-  _Lookup(this.dio, this.ip, this.cancelToken, this.timeout, this.hedge);
+  _Lookup(
+    this.dio,
+    this.ip,
+    this.cancelToken,
+    this.timeout,
+    this.hedge,
+    this.account,
+  );
+
+  final ProxyCheckAccount? account;
+  late final waves = [
+    if (account != null) [IpQualitySource.proxyCheck],
+    ..._otherSources,
+    if (account == null) [IpQualitySource.proxyCheck],
+  ];
 
   final Dio dio;
   final String ip;
@@ -70,24 +106,30 @@ class _Lookup {
     if (_completer.isCompleted) {
       return;
     }
-    if (_wave == _waves.length) {
+    if (cancelToken.isCancelled) {
+      _completer.completeError(cancelToken.cancelError!);
+      return;
+    }
+    if (_wave == waves.length) {
       _settle();
       return;
     }
-    final sources = _waves[_wave++];
+    final sources = waves[_wave++];
     _inFlight += sources.length;
     for (final source in sources) {
+      final credentials = source == IpQualitySource.proxyCheck ? account : null;
       unawaited(
         _query(
-          dio,
+          credentials?.client ?? dio,
           source,
           ip,
           cancelToken,
           timeout,
+          credentials?.key,
         ).then(_onAnswer, onError: (Object error) => _onError(source, error)),
       );
     }
-    if (_wave < _waves.length) {
+    if (_wave < waves.length && !(account != null && _wave == 1)) {
       _timer = Timer(hedge, _launch);
     }
   }
@@ -142,12 +184,15 @@ Future<_Answer> _query(
   String ip,
   CancelToken cancelToken,
   Duration timeout,
+  String? key,
 ) async {
   final response = await dio
       .get<String>(
         _urlOf(source, ip),
+        queryParameters: key == null ? null : {'key': key},
         cancelToken: cancelToken,
         options: Options(
+          followRedirects: key == null,
           responseType: ResponseType.plain,
           validateStatus: (_) => true,
         ),
@@ -289,6 +334,12 @@ _Answer? _fromProxyCheck(String ip, Map<String, dynamic> json) {
   final network = _object(result['network']);
   final detections = _object(result['detections']);
   final networkType = network['type'];
+  final location = _object(result['location']);
+  final place = <String>{
+    for (final field in ['country_name', 'region_name', 'city_name'])
+      ?_text(location[field]),
+  }.join(' · ');
+  final risk = detections['risk'];
   return _quality(
     ip,
     IpQualitySource.proxyCheck,
@@ -301,7 +352,9 @@ _Answer? _fromProxyCheck(String ip, Map<String, dynamic> json) {
         _ => null,
       },
     ),
-    organization: _text(network['organisation']),
+    location: place.isEmpty ? null : place,
+    riskScore: risk is int && risk >= 0 && risk <= 100 ? risk : null,
+    organization: _text(network['organisation']) ?? _text(network['provider']),
     asn: _asn(network['asn']),
     isProxy: _flag(detections['proxy']),
     isVpn: _flag(detections['vpn']),
@@ -337,6 +390,8 @@ _Answer? _quality(
   IpType? type, {
   bool inferred = false,
   String? organization,
+  String? location,
+  int? riskScore,
   int? asn,
   bool isProxy = false,
   bool isVpn = false,
@@ -351,6 +406,8 @@ _Answer? _quality(
     source: source,
     type: type,
     organization: organization,
+    location: location,
+    riskScore: riskScore,
     asn: asn,
     isProxy: isProxy,
     isVpn: isVpn,

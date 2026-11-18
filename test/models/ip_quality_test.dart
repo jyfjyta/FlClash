@@ -21,6 +21,17 @@ IpQuality _quality(
 }
 
 void main() {
+  test('reads cached reports saved before risk and location were added', () {
+    final report = IpQuality.fromJson({
+      'ip': '203.0.113.9',
+      'type': 'hosting',
+      'source': 'ipApiCom',
+    });
+    expect(report.riskScore, isNull);
+    expect(report.location, isNull);
+    expect(report.level, IpQualityLevel.normal);
+  });
+
   group('IpQuality.level', () {
     test('rates residential, mobile and business addresses good', () {
       for (final type in [IpType.residential, IpType.mobile, IpType.business]) {

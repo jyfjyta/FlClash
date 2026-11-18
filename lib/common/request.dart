@@ -16,9 +16,7 @@ class Request {
   late final Dio dio;
   late final Dio _clashDio;
 
-  /// Refuses an untrusted certificate even with the certificate check turned
-  /// off, because what it fetches is installed, on Windows as administrator.
-  @visibleForTesting
+  /// Always verifies TLS for release downloads and authenticated IP lookups.
   late final Dio releaseDio;
   String? userAgent;
 

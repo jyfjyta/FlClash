@@ -10,6 +10,9 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'generated/ip_quality.g.dart';
 
+@Riverpod(keepAlive: true)
+Future<String> Function() proxyCheckKeyLoader(Ref ref) => readProxyCheckKey;
+
 Duration? _noRetry(int retryCount, Object error) => null;
 
 @Riverpod(keepAlive: true)
@@ -21,6 +24,7 @@ Duration ipQualityMaxAge(Ref ref) => const Duration(days: 3);
 /// Invalidating skips the stored record and asks the sources again.
 @Riverpod(retry: _noRetry)
 Future<IpQuality> ipQuality(Ref ref, String ip) async {
+  final loadKey = ref.read(proxyCheckKeyLoaderProvider);
   final maxAge = ref.read(ipQualityMaxAgeProvider);
   if (!ref.isRefresh) {
     final record = await _orNull(
@@ -35,10 +39,12 @@ Future<IpQuality> ipQuality(Ref ref, String ip) async {
   final cancelToken = CancelToken();
   ref.onDispose(cancelToken.cancel);
   try {
+    final key = await loadKey();
     final quality = await lookupIpQuality(
       request.dio,
       ip,
       cancelToken: cancelToken,
+      account: key.isEmpty ? null : (key: key, client: request.releaseDio),
     );
     final checkedAt = DateTime.now();
     await _orNull(

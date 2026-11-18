@@ -1,3 +1,5 @@
+import 'package:fl_clash/providers/proxycheck_report.dart';
+import 'package:fl_clash/features/ip_quality/ip_quality_sheet.dart';
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/models/models.dart';
@@ -174,6 +176,16 @@ class ProxyCard extends ConsumerWidget {
           );
     return Consumer(
       builder: (context, ref, _) {
+        final check = ref.watch(
+          nodeReportsProvider.select((s) => s[proxy.name]),
+        );
+        final l = context.appLocalizations;
+        final report = check?.report;
+        final label = report != null
+            ? '${report.risk == null ? l.unknown : "${l.ipRiskScore} ${report.risk}%"} · ${detectionSummary(report, l)}'
+            : check?.loading == true
+            ? l.loading
+            : l.pcUnavailable;
         final inUse = ref.watch(
           selectedProxyNameProvider(
             groupName,
@@ -221,6 +233,58 @@ class ProxyCard extends ConsumerWidget {
                 ),
                 const SizedBox(height: 8),
                 details,
+                if (check != null)
+                  GestureDetector(
+                    onTap: check.ip == null
+                        ? null
+                        : () => showIpQualitySheet(context, ip: check.ip!),
+                    child: Tooltip(
+                      message: label,
+                      child: Row(
+                        children: [
+                          if (report?.risk case final risk?) ...[
+                            SizedBox(
+                              width: 22,
+                              child: Row(
+                                children: [
+                                  for (var i = 0; i < 5; i++)
+                                    Expanded(
+                                      child: Padding(
+                                        padding: const EdgeInsets.only(
+                                          right: 1,
+                                        ),
+                                        child: ColoredBox(
+                                          color: i * 20 < risk
+                                              ? riskColor(context, risk)
+                                              : context
+                                                    .colorScheme
+                                                    .onSurface
+                                                    .opacity12,
+                                          child: const SizedBox(height: 6),
+                                        ),
+                                      ),
+                                    ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(width: 4),
+                          ],
+                          Flexible(
+                            child: Text(
+                              label,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: AppTextStyle.caption2
+                                  .of(context, emphasized: report != null)
+                                  .copyWith(
+                                    color: riskColor(context, report?.risk),
+                                  ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
               ],
             ),
           ),

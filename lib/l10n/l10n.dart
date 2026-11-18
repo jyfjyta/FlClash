@@ -5984,6 +5984,371 @@ class AppLocalizations {
     );
   }
 
+  /// `Amazon.com, Inc.`
+  String get pcOrgAmazon {
+    return Intl.message(
+      'Amazon.com, Inc.',
+      name: 'pcOrgAmazon',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Amazon Technologies Inc.`
+  String get pcOrgAmazonTech {
+    return Intl.message(
+      'Amazon Technologies Inc.',
+      name: 'pcOrgAmazonTech',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Amazon Web Services`
+  String get pcOrgAws {
+    return Intl.message(
+      'Amazon Web Services',
+      name: 'pcOrgAws',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Amazon Data Services {region}`
+  String pcOrgAmazonData(Object region) {
+    return Intl.message(
+      'Amazon Data Services $region',
+      name: 'pcOrgAmazonData',
+      desc: '',
+      args: [region],
+    );
+  }
+
+  /// `Google LLC`
+  String get pcOrgGoogle {
+    return Intl.message('Google LLC', name: 'pcOrgGoogle', desc: '', args: []);
+  }
+
+  /// `Microsoft Corporation`
+  String get pcOrgMicrosoft {
+    return Intl.message(
+      'Microsoft Corporation',
+      name: 'pcOrgMicrosoft',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `China Telecom`
+  String get pcOrgChinaTelecom {
+    return Intl.message(
+      'China Telecom',
+      name: 'pcOrgChinaTelecom',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `China Unicom`
+  String get pcOrgChinaUnicom {
+    return Intl.message(
+      'China Unicom',
+      name: 'pcOrgChinaUnicom',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `China Mobile`
+  String get pcOrgChinaMobile {
+    return Intl.message(
+      'China Mobile',
+      name: 'pcOrgChinaMobile',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Alibaba Cloud`
+  String get pcOrgAlibaba {
+    return Intl.message(
+      'Alibaba Cloud',
+      name: 'pcOrgAlibaba',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tencent Cloud`
+  String get pcOrgTencent {
+    return Intl.message(
+      'Tencent Cloud',
+      name: 'pcOrgTencent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Japan`
+  String get pcOrgRegionJapan {
+    return Intl.message('Japan', name: 'pcOrgRegionJapan', desc: '', args: []);
+  }
+
+  /// `Singapore`
+  String get pcOrgRegionSingapore {
+    return Intl.message(
+      'Singapore',
+      name: 'pcOrgRegionSingapore',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Hong Kong`
+  String get pcOrgRegionHongKong {
+    return Intl.message(
+      'Hong Kong',
+      name: 'pcOrgRegionHongKong',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Korea`
+  String get pcOrgRegionKorea {
+    return Intl.message('Korea', name: 'pcOrgRegionKorea', desc: '', args: []);
+  }
+
+  /// `India`
+  String get pcOrgRegionIndia {
+    return Intl.message('India', name: 'pcOrgRegionIndia', desc: '', args: []);
+  }
+
+  /// `Ireland`
+  String get pcOrgRegionIreland {
+    return Intl.message(
+      'Ireland',
+      name: 'pcOrgRegionIreland',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `UK`
+  String get pcOrgRegionUK {
+    return Intl.message('UK', name: 'pcOrgRegionUK', desc: '', args: []);
+  }
+
+  /// `France`
+  String get pcOrgRegionFrance {
+    return Intl.message(
+      'France',
+      name: 'pcOrgRegionFrance',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Canada`
+  String get pcOrgRegionCanada {
+    return Intl.message(
+      'Canada',
+      name: 'pcOrgRegionCanada',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Brazil`
+  String get pcOrgRegionBrazil {
+    return Intl.message(
+      'Brazil',
+      name: 'pcOrgRegionBrazil',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Sweden`
+  String get pcOrgRegionSweden {
+    return Intl.message(
+      'Sweden',
+      name: 'pcOrgRegionSweden',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Spain`
+  String get pcOrgRegionSpain {
+    return Intl.message('Spain', name: 'pcOrgRegionSpain', desc: '', args: []);
+  }
+
+  /// `Italy`
+  String get pcOrgRegionItaly {
+    return Intl.message('Italy', name: 'pcOrgRegionItaly', desc: '', args: []);
+  }
+
+  /// `Australia`
+  String get pcOrgRegionAustralia {
+    return Intl.message(
+      'Australia',
+      name: 'pcOrgRegionAustralia',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Germany`
+  String get pcOrgRegionGermany {
+    return Intl.message(
+      'Germany',
+      name: 'pcOrgRegionGermany',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Detection summary`
+  String get pcSummary {
+    return Intl.message(
+      'Detection summary',
+      name: 'pcSummary',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Specific detections`
+  String get pcChecks {
+    return Intl.message(
+      'Specific detections',
+      name: 'pcChecks',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Compromised`
+  String get pcCompromised {
+    return Intl.message(
+      'Compromised',
+      name: 'pcCompromised',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Scraper`
+  String get pcScraper {
+    return Intl.message('Scraper', name: 'pcScraper', desc: '', args: []);
+  }
+
+  /// `Confidence`
+  String get pcConfidence {
+    return Intl.message('Confidence', name: 'pcConfidence', desc: '', args: []);
+  }
+
+  /// `Estimated devices`
+  String get pcDevices {
+    return Intl.message(
+      'Estimated devices',
+      name: 'pcDevices',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Company`
+  String get pcCompany {
+    return Intl.message('Company', name: 'pcCompany', desc: '', args: []);
+  }
+
+  /// `Address range`
+  String get pcRange {
+    return Intl.message('Address range', name: 'pcRange', desc: '', args: []);
+  }
+
+  /// `City`
+  String get pcCity {
+    return Intl.message('City', name: 'pcCity', desc: '', args: []);
+  }
+
+  /// `Region`
+  String get pcRegion {
+    return Intl.message('Region', name: 'pcRegion', desc: '', args: []);
+  }
+
+  /// `Country`
+  String get pcCountry {
+    return Intl.message('Country', name: 'pcCountry', desc: '', args: []);
+  }
+
+  /// `Continent`
+  String get pcContinent {
+    return Intl.message('Continent', name: 'pcContinent', desc: '', args: []);
+  }
+
+  /// `Postal code`
+  String get pcPostal {
+    return Intl.message('Postal code', name: 'pcPostal', desc: '', args: []);
+  }
+
+  /// `Time zone`
+  String get pcZone {
+    return Intl.message('Time zone', name: 'pcZone', desc: '', args: []);
+  }
+
+  /// `Currency`
+  String get pcCurrency {
+    return Intl.message('Currency', name: 'pcCurrency', desc: '', args: []);
+  }
+
+  /// `Coordinates`
+  String get pcCoordinates {
+    return Intl.message(
+      'Coordinates',
+      name: 'pcCoordinates',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Local time`
+  String get pcLocalTime {
+    return Intl.message('Local time', name: 'pcLocalTime', desc: '', args: []);
+  }
+
+  /// `Anonymous`
+  String get pcAnonymous {
+    return Intl.message('Anonymous', name: 'pcAnonymous', desc: '', args: []);
+  }
+
+  /// `Detection unavailable`
+  String get pcUnavailable {
+    return Intl.message(
+      'Detection unavailable',
+      name: 'pcUnavailable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No detections`
+  String get pcNoHits {
+    return Intl.message('No detections', name: 'pcNoHits', desc: '', args: []);
+  }
+
+  /// `Risk score`
+  String get ipRiskScore {
+    return Intl.message('Risk score', name: 'ipRiskScore', desc: '', args: []);
+  }
+
+  /// `IP location`
+  String get ipLocation {
+    return Intl.message('IP location', name: 'ipLocation', desc: '', args: []);
+  }
+
   /// `ASN`
   String get ipAsn {
     return Intl.message('ASN', name: 'ipAsn', desc: '', args: []);
