@@ -1,30 +1,37 @@
-import 'package:fl_clash/core/controller.dart';
-import 'package:fl_clash/core/interface.dart';
-import 'package:fl_clash/models/models.dart';
+import 'package:fl_clash/core/core.dart';
 import 'package:fl_clash/providers/core.dart';
 import 'package:fl_clash/providers/proxycheck_report.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:riverpod/riverpod.dart';
 
-class MockCore extends Mock implements CoreHandlerInterface {}
+import '../helpers/core_mocks.dart';
 
 void main() {
-  setUpAll(() => registerFallbackValue(const OutboundIpParams(timeout: 0)));
   test(
     'checks each node through its own outbound and displays its report',
     () async {
-      final core = MockCore();
-      when(() => core.outboundIp(any())).thenAnswer((call) async {
-        final args = call.positionalArguments.first as OutboundIpParams;
-        return OutboundIpResult(
+      final mocks = coreMocks();
+      when(
+        () => mocks.api.outboundIp(
+          any(),
+          any(),
+          timeout: any(named: 'timeout'),
+          guard: any(named: 'guard'),
+        ),
+      ).thenAnswer((invocation) async {
+        final proxy = invocation.positionalArguments.first as String;
+        return OutboundIp(
           url: 'https://www.cloudflare.com/cdn-cgi/trace',
-          body: 'ip=${args.proxyName == 'A' ? '1.1.1.1' : '2.2.2.2'}\nloc=US\n',
+          body: 'ip=${proxy == 'A' ? '1.1.1.1' : '2.2.2.2'}\nloc=US\n',
+          delay: 1,
+          chains: const [],
+          stamp: const RouteStampDto(epoch: 0, version: 0),
         );
       });
       final container = ProviderContainer(
         overrides: [
-          coreHandlerProvider.overrideWithValue(CoreController.scoped(core)),
+          coreHandlerProvider.overrideWithValue(mocks.controller),
           proxyReportProvider('1.1.1.1').overrideWith(
             (ref) async => ProxyReport({
               'detections': {'risk': 12},

@@ -1,4 +1,5 @@
 import 'package:fl_clash/common/common.dart';
+import 'package:fl_clash/common/ip_quality.dart';
 import 'package:fl_clash/features/ip_quality/organization_name.dart';
 import 'package:fl_clash/providers/config.dart';
 import 'package:fl_clash/providers/proxycheck_report.dart';
@@ -14,8 +15,8 @@ import 'package:timezone/timezone.dart' as tz;
 import 'package:url_launcher/url_launcher.dart';
 
 Future<void> showIpQualitySheet(BuildContext context, {required String ip}) {
-  return showSheet<void>(
-    context: context,
+  return showNestedSheet<void>(
+    context,
     builder: (_) => _IpQualitySheet(ip: ip),
   );
 }
@@ -181,7 +182,7 @@ class _IpQualitySheetState extends ConsumerState<_IpQualitySheet> {
               title: l.pcSummary,
               items: [
                 row(l.ipAddress, hide ? '*****' : ip),
-                row(l.ipQualitySource, 'proxycheck.io'),
+                row(l.ipQualitySources, 'proxycheck.io'),
                 row(
                   l.status,
                   result.isLoading
@@ -434,24 +435,27 @@ class _IpQualitySheetState extends ConsumerState<_IpQualitySheet> {
           generateSection(
             title: l.other,
             items: [
-              if (Platform.isAndroid)
-                DecorationListItem(
-                  title: const Text('ProxyCheck API Key'),
-                  onPressed: () async {
+              DecorationListItem(
+                title: const Text('ProxyCheck API Key'),
+                onPressed: () async {
+                  final value = await dialogs.showPasswordInput(
+                    title: 'ProxyCheck API Key',
+                  );
+                  if (value == null) return;
+                  if (Platform.isAndroid) {
                     final preferences = await SharedPreferences.getInstance();
-                    final value = await dialogs.showPasswordInput(
-                      title: 'ProxyCheck API Key',
-                    );
-                    if (value == null) return;
                     await preferences.setString(
                       'proxycheck_api_key',
                       value.trim(),
                     );
-                    if (context.mounted) {
-                      ref.invalidate(proxyReportProvider(ip));
-                    }
-                  },
-                ),
+                  } else {
+                    await saveDesktopProxyCheckKey(value);
+                  }
+                  if (context.mounted) {
+                    ref.invalidate(proxyReportProvider(ip));
+                  }
+                },
+              ),
               if (report != null)
                 row(l.lastUpdated, formatUpdated(report.data['last_updated'])),
               DecorationListItem(
