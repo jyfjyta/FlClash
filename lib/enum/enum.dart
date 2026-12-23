@@ -1114,6 +1114,9 @@ enum TabAnimation { slide, fade }
 
 enum UpdateChannel { stable, pre }
 
+/// Which service draws the outbound IP sheet.
+enum OutboundReportSource { proxyCheck, ipnet }
+
 enum LiquidGlassMode { none, standard, ultra }
 
 enum Language { yaml, javaScript, json, ini, xml, text }

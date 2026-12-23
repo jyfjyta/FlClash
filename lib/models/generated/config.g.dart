@@ -56,6 +56,13 @@ _AppSettingProps _$AppSettingPropsFromJson(
   acceptedDisclaimerVersion:
       (json['acceptedDisclaimerVersion'] as num?)?.toInt() ?? 0,
   minimizeOnExit: json['minimizeOnExit'] as bool? ?? true,
+  outboundReportSource:
+      $enumDecodeNullable(
+        _$OutboundReportSourceEnumMap,
+        json['outboundReportSource'],
+        unknownValue: OutboundReportSource.proxyCheck,
+      ) ??
+      OutboundReportSource.proxyCheck,
   hidden: json['hidden'] as bool? ?? false,
   developerMode: json['developerMode'] as bool? ?? false,
   restoreStrategy:
@@ -137,6 +144,8 @@ Map<String, dynamic> _$AppSettingPropsToJson(_AppSettingProps instance) =>
       'sidebarExpanded': instance.sidebarExpanded,
       'acceptedDisclaimerVersion': instance.acceptedDisclaimerVersion,
       'minimizeOnExit': instance.minimizeOnExit,
+      'outboundReportSource':
+          _$OutboundReportSourceEnumMap[instance.outboundReportSource]!,
       'hidden': instance.hidden,
       'developerMode': instance.developerMode,
       'restoreStrategy': _$RestoreStrategyEnumMap[instance.restoreStrategy]!,
@@ -168,6 +177,11 @@ const _$TabAnimationEnumMap = {
 const _$UpdateChannelEnumMap = {
   UpdateChannel.stable: 'stable',
   UpdateChannel.pre: 'pre',
+};
+
+const _$OutboundReportSourceEnumMap = {
+  OutboundReportSource.proxyCheck: 'proxyCheck',
+  OutboundReportSource.ipnet: 'ipnet',
 };
 
 const _$RestoreStrategyEnumMap = {

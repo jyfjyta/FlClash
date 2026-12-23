@@ -5535,4 +5535,266 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get ipnetQuery => 'Recherche IP';
+
+  @override
+  String get ipnetClaude => 'Contrôle IP Claude AI';
+
+  @override
+  String get ipnetScore => 'Score IP';
+
+  @override
+  String get ipnetGpt => 'Contrôle GPT';
+
+  @override
+  String get ipnetConnectivity => 'Connectivité';
+
+  @override
+  String get ipnetDnsLeak => 'Fuite DNS';
+
+  @override
+  String get ipnetBlacklist => 'Liste noire';
+
+  @override
+  String get ipnetFactors => 'Facteurs du score';
+
+  @override
+  String get ipnetNetwork => 'Réseau';
+
+  @override
+  String get ipnetReasons => 'Raisons';
+
+  @override
+  String get ipnetNameserver => 'Résolveur';
+
+  @override
+  String get ipnetVerdictOk => 'Pas de problème évident';
+
+  @override
+  String get ipnetVerdictRisky => 'À surveiller';
+
+  @override
+  String get ipnetVerdictBlocked => 'Indisponible';
+
+  @override
+  String get ipnetScoreVeryClean => 'Très propre';
+
+  @override
+  String get ipnetScoreClean => 'Propre';
+
+  @override
+  String get ipnetScoreFair => 'Moyen';
+
+  @override
+  String get ipnetScorePoor => 'Faible';
+
+  @override
+  String get ipnetScoreHighRisk => 'Risque élevé';
+
+  @override
+  String get ipnetDnsUnknown =>
+      'Impossible de comparer les résolveurs et la sortie';
+
+  @override
+  String get ipnetConnectivityUnavailable =>
+      'Le contrôle de connectivité n’a pas démarré';
+
+  @override
+  String get ipnetHolder => 'Titulaire';
+
+  @override
+  String get ipnetOperator => 'Opérateur';
+
+  @override
+  String get ipnetPtr => 'DNS inverse';
+
+  @override
+  String get ipnetFlagProxy => 'Proxy';
+
+  @override
+  String get ipnetFlagVpn => 'VPN';
+
+  @override
+  String get ipnetFlagTor => 'Tor';
+
+  @override
+  String get ipnetFlagDatacenter => 'Centre de données';
+
+  @override
+  String get ipnetFlagMobile => 'Mobile';
+
+  @override
+  String get ipnetTypeResidential => 'Résidentiel';
+
+  @override
+  String get ipnetTypeMobile => 'Mobile';
+
+  @override
+  String get ipnetTypeDatacenter => 'Centre de données';
+
+  @override
+  String get ipnetTypeVpn => 'VPN';
+
+  @override
+  String get ipnetTypeProxy => 'Proxy';
+
+  @override
+  String get ipnetTypeTor => 'Tor';
+
+  @override
+  String get ipnetDisposition => 'Constats';
+
+  @override
+  String get ipnetNetworkPass => 'Aucun problème réseau';
+
+  @override
+  String get ipnetNetworkRisk => 'Signaux de risque réseau';
+
+  @override
+  String get ipnetNetworkRegion => 'Région non prise en charge';
+
+  @override
+  String get ipnetNetworkUnknown => 'Données insuffisantes';
+
+  @override
+  String get ipnetReasonRegion => 'Région non prise en charge';
+
+  @override
+  String get ipnetReasonTor => 'Sortie Tor';
+
+  @override
+  String get ipnetReasonDatacenter => 'IP de centre de données';
+
+  @override
+  String get ipnetReasonBlacklist => 'Présent sur une liste noire';
+
+  @override
+  String get ipnetReasonProxy => 'Proxy détecté';
+
+  @override
+  String get ipnetReasonProxySuspected => 'Proxy suspecté';
+
+  @override
+  String get ipnetReasonVpn => 'Plage VPN';
+
+  @override
+  String get ipnetReasonTimezone => 'Fuseau différent de l’IP';
+
+  @override
+  String get ipnetReasonLanguage => 'Langue différente de la région de l’IP';
+
+  @override
+  String get ipnetReasonCnOwned =>
+      'Exploité par une société de Chine continentale';
+
+  @override
+  String get ipnetDnsLeakFound => 'Un résolveur est hors du pays de sortie';
+
+  @override
+  String get ipnetDnsNoLeak => 'Les résolveurs sont dans le pays de sortie';
+
+  @override
+  String get ipnetDnsIncomplete => 'Le test DNS ne s’est pas terminé';
+
+  @override
+  String get ipnetProperty => 'Propriété IP';
+
+  @override
+  String get ipnetNative => 'IP native';
+
+  @override
+  String get ipnetBroadcast => 'IP diffusée';
+
+  @override
+  String get ipnetLeased => 'IP louée';
+
+  @override
+  String get ipnetFlagCnOwned => 'Opérateur CN';
+
+  @override
+  String get ipnetAsName => 'Nom AS';
+
+  @override
+  String get ipnetNetName => 'Nom du réseau';
+
+  @override
+  String get ipnetRegistryCountry => 'Enregistrée en';
+
+  @override
+  String get ipnetRegistrySection => 'Localisation et registre';
+
+  @override
+  String get ipnetDataIncomplete =>
+      'Certaines sources n’ont pas répondu ; les résultats peuvent être incomplets';
+
+  @override
+  String get ipnetTierFatal => 'Critique';
+
+  @override
+  String get ipnetTierImpact => 'Impact';
+
+  @override
+  String get ipnetTierHint => 'Indice';
+
+  @override
+  String get ipnetNoRisks => 'Aucun signal de risque détecté';
+
+  @override
+  String get ipnetLiveProbe => 'Sonde en direct';
+
+  @override
+  String get ipnetNoteTypeUnknown => 'Type d’IP inconnu';
+
+  @override
+  String get ipnetNoteRegMismatch =>
+      'Le pays d’enregistrement diffère de la localisation';
+
+  @override
+  String get ipnetNoteLeased => 'Plage d’adresses louée';
+
+  @override
+  String get ipnetDnsMatch => 'Conforme';
+
+  @override
+  String get ipnetDnsMismatch => 'Hors zone';
+
+  @override
+  String get ipnetDnsScopeHint =>
+      'Sondé via le chemin DNS actuel du système ou du proxy';
+
+  @override
+  String get ipnetOpenWeb => 'Ouvrir sur ipnet.coffee ↗';
+
+  @override
+  String get sortByTestResult => 'Trier par résultat';
+
+  @override
+  String get cancelSortByTestResult => 'Réinitialiser le tri';
+
+  @override
+  String ipRiskShort(int score) {
+    return 'Risque $score%';
+  }
+
+  @override
+  String ipnetScoreShort(int score) {
+    return 'Score $score';
+  }
+
+  @override
+  String get ipnetNativeShort => 'Native';
+
+  @override
+  String get ipnetPlatformScores => 'Compatibilité plateformes';
+
+  @override
+  String get ipnetRegionSupported => 'Région prise en charge';
+
+  @override
+  String get ipnetRegionUnsupported => 'Région non prise en charge';
+
+  @override
+  String get ipnetPurityLabel => 'Pureté IP';
 }

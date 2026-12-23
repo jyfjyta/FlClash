@@ -9644,6 +9644,510 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 inbound of this subscription was ignored. You can trust the subscription in its settings.} other{{count} inbounds of this subscription were ignored. You can trust the subscription in its settings.}}'**
   String ignoredInbounds(num count);
+
+  /// No description provided for @ipnetQuery.
+  ///
+  /// In en, this message translates to:
+  /// **'IP lookup'**
+  String get ipnetQuery;
+
+  /// No description provided for @ipnetClaude.
+  ///
+  /// In en, this message translates to:
+  /// **'Claude AI IP check'**
+  String get ipnetClaude;
+
+  /// No description provided for @ipnetScore.
+  ///
+  /// In en, this message translates to:
+  /// **'IP score'**
+  String get ipnetScore;
+
+  /// No description provided for @ipnetGpt.
+  ///
+  /// In en, this message translates to:
+  /// **'GPT check'**
+  String get ipnetGpt;
+
+  /// No description provided for @ipnetConnectivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Connectivity'**
+  String get ipnetConnectivity;
+
+  /// No description provided for @ipnetDnsLeak.
+  ///
+  /// In en, this message translates to:
+  /// **'DNS leak'**
+  String get ipnetDnsLeak;
+
+  /// No description provided for @ipnetBlacklist.
+  ///
+  /// In en, this message translates to:
+  /// **'Blacklist'**
+  String get ipnetBlacklist;
+
+  /// No description provided for @ipnetFactors.
+  ///
+  /// In en, this message translates to:
+  /// **'Score factors'**
+  String get ipnetFactors;
+
+  /// No description provided for @ipnetNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Network'**
+  String get ipnetNetwork;
+
+  /// No description provided for @ipnetReasons.
+  ///
+  /// In en, this message translates to:
+  /// **'Reasons'**
+  String get ipnetReasons;
+
+  /// No description provided for @ipnetNameserver.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolver'**
+  String get ipnetNameserver;
+
+  /// No description provided for @ipnetVerdictOk.
+  ///
+  /// In en, this message translates to:
+  /// **'No obvious issue'**
+  String get ipnetVerdictOk;
+
+  /// No description provided for @ipnetVerdictRisky.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs attention'**
+  String get ipnetVerdictRisky;
+
+  /// No description provided for @ipnetVerdictBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get ipnetVerdictBlocked;
+
+  /// No description provided for @ipnetScoreVeryClean.
+  ///
+  /// In en, this message translates to:
+  /// **'Very clean'**
+  String get ipnetScoreVeryClean;
+
+  /// No description provided for @ipnetScoreClean.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean'**
+  String get ipnetScoreClean;
+
+  /// No description provided for @ipnetScoreFair.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair'**
+  String get ipnetScoreFair;
+
+  /// No description provided for @ipnetScorePoor.
+  ///
+  /// In en, this message translates to:
+  /// **'Poor'**
+  String get ipnetScorePoor;
+
+  /// No description provided for @ipnetScoreHighRisk.
+  ///
+  /// In en, this message translates to:
+  /// **'High risk'**
+  String get ipnetScoreHighRisk;
+
+  /// No description provided for @ipnetDnsUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not compare resolvers with the exit'**
+  String get ipnetDnsUnknown;
+
+  /// No description provided for @ipnetConnectivityUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The connectivity check did not run'**
+  String get ipnetConnectivityUnavailable;
+
+  /// No description provided for @ipnetHolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Registrant'**
+  String get ipnetHolder;
+
+  /// No description provided for @ipnetOperator.
+  ///
+  /// In en, this message translates to:
+  /// **'Operator'**
+  String get ipnetOperator;
+
+  /// No description provided for @ipnetPtr.
+  ///
+  /// In en, this message translates to:
+  /// **'Reverse DNS'**
+  String get ipnetPtr;
+
+  /// No description provided for @ipnetFlagProxy.
+  ///
+  /// In en, this message translates to:
+  /// **'Proxy'**
+  String get ipnetFlagProxy;
+
+  /// No description provided for @ipnetFlagVpn.
+  ///
+  /// In en, this message translates to:
+  /// **'VPN'**
+  String get ipnetFlagVpn;
+
+  /// No description provided for @ipnetFlagTor.
+  ///
+  /// In en, this message translates to:
+  /// **'Tor'**
+  String get ipnetFlagTor;
+
+  /// No description provided for @ipnetFlagDatacenter.
+  ///
+  /// In en, this message translates to:
+  /// **'Datacenter'**
+  String get ipnetFlagDatacenter;
+
+  /// No description provided for @ipnetFlagMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile'**
+  String get ipnetFlagMobile;
+
+  /// No description provided for @ipnetTypeResidential.
+  ///
+  /// In en, this message translates to:
+  /// **'Residential'**
+  String get ipnetTypeResidential;
+
+  /// No description provided for @ipnetTypeMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile'**
+  String get ipnetTypeMobile;
+
+  /// No description provided for @ipnetTypeDatacenter.
+  ///
+  /// In en, this message translates to:
+  /// **'Datacenter'**
+  String get ipnetTypeDatacenter;
+
+  /// No description provided for @ipnetTypeVpn.
+  ///
+  /// In en, this message translates to:
+  /// **'VPN'**
+  String get ipnetTypeVpn;
+
+  /// No description provided for @ipnetTypeProxy.
+  ///
+  /// In en, this message translates to:
+  /// **'Proxy'**
+  String get ipnetTypeProxy;
+
+  /// No description provided for @ipnetTypeTor.
+  ///
+  /// In en, this message translates to:
+  /// **'Tor'**
+  String get ipnetTypeTor;
+
+  /// No description provided for @ipnetDisposition.
+  ///
+  /// In en, this message translates to:
+  /// **'Findings'**
+  String get ipnetDisposition;
+
+  /// No description provided for @ipnetNetworkPass.
+  ///
+  /// In en, this message translates to:
+  /// **'No network issue'**
+  String get ipnetNetworkPass;
+
+  /// No description provided for @ipnetNetworkRisk.
+  ///
+  /// In en, this message translates to:
+  /// **'Network risk signals'**
+  String get ipnetNetworkRisk;
+
+  /// No description provided for @ipnetNetworkRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Region not supported'**
+  String get ipnetNetworkRegion;
+
+  /// No description provided for @ipnetNetworkUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough data'**
+  String get ipnetNetworkUnknown;
+
+  /// No description provided for @ipnetReasonRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Region not supported'**
+  String get ipnetReasonRegion;
+
+  /// No description provided for @ipnetReasonTor.
+  ///
+  /// In en, this message translates to:
+  /// **'Tor exit'**
+  String get ipnetReasonTor;
+
+  /// No description provided for @ipnetReasonDatacenter.
+  ///
+  /// In en, this message translates to:
+  /// **'Datacenter IP'**
+  String get ipnetReasonDatacenter;
+
+  /// No description provided for @ipnetReasonBlacklist.
+  ///
+  /// In en, this message translates to:
+  /// **'On a blacklist'**
+  String get ipnetReasonBlacklist;
+
+  /// No description provided for @ipnetReasonProxy.
+  ///
+  /// In en, this message translates to:
+  /// **'Proxy detected'**
+  String get ipnetReasonProxy;
+
+  /// No description provided for @ipnetReasonProxySuspected.
+  ///
+  /// In en, this message translates to:
+  /// **'Proxy suspected'**
+  String get ipnetReasonProxySuspected;
+
+  /// No description provided for @ipnetReasonVpn.
+  ///
+  /// In en, this message translates to:
+  /// **'VPN range'**
+  String get ipnetReasonVpn;
+
+  /// No description provided for @ipnetReasonTimezone.
+  ///
+  /// In en, this message translates to:
+  /// **'Time zone differs from the IP'**
+  String get ipnetReasonTimezone;
+
+  /// No description provided for @ipnetReasonLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language differs from the IP region'**
+  String get ipnetReasonLanguage;
+
+  /// No description provided for @ipnetReasonCnOwned.
+  ///
+  /// In en, this message translates to:
+  /// **'Run by a mainland China company'**
+  String get ipnetReasonCnOwned;
+
+  /// No description provided for @ipnetDnsLeakFound.
+  ///
+  /// In en, this message translates to:
+  /// **'A resolver is outside the exit country'**
+  String get ipnetDnsLeakFound;
+
+  /// No description provided for @ipnetDnsNoLeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Resolvers match the exit country'**
+  String get ipnetDnsNoLeak;
+
+  /// No description provided for @ipnetDnsIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'The DNS test did not finish'**
+  String get ipnetDnsIncomplete;
+
+  /// No description provided for @ipnetProperty.
+  ///
+  /// In en, this message translates to:
+  /// **'IP property'**
+  String get ipnetProperty;
+
+  /// No description provided for @ipnetNative.
+  ///
+  /// In en, this message translates to:
+  /// **'Native IP'**
+  String get ipnetNative;
+
+  /// No description provided for @ipnetBroadcast.
+  ///
+  /// In en, this message translates to:
+  /// **'Broadcast IP'**
+  String get ipnetBroadcast;
+
+  /// No description provided for @ipnetLeased.
+  ///
+  /// In en, this message translates to:
+  /// **'Leased IP'**
+  String get ipnetLeased;
+
+  /// No description provided for @ipnetFlagCnOwned.
+  ///
+  /// In en, this message translates to:
+  /// **'CN-owned'**
+  String get ipnetFlagCnOwned;
+
+  /// No description provided for @ipnetAsName.
+  ///
+  /// In en, this message translates to:
+  /// **'AS name'**
+  String get ipnetAsName;
+
+  /// No description provided for @ipnetNetName.
+  ///
+  /// In en, this message translates to:
+  /// **'Net name'**
+  String get ipnetNetName;
+
+  /// No description provided for @ipnetRegistryCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Registered in'**
+  String get ipnetRegistryCountry;
+
+  /// No description provided for @ipnetRegistrySection.
+  ///
+  /// In en, this message translates to:
+  /// **'Location & registry'**
+  String get ipnetRegistrySection;
+
+  /// No description provided for @ipnetDataIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Some sources did not reply; results may be incomplete'**
+  String get ipnetDataIncomplete;
+
+  /// No description provided for @ipnetTierFatal.
+  ///
+  /// In en, this message translates to:
+  /// **'Fatal'**
+  String get ipnetTierFatal;
+
+  /// No description provided for @ipnetTierImpact.
+  ///
+  /// In en, this message translates to:
+  /// **'Impact'**
+  String get ipnetTierImpact;
+
+  /// No description provided for @ipnetTierHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hint'**
+  String get ipnetTierHint;
+
+  /// No description provided for @ipnetNoRisks.
+  ///
+  /// In en, this message translates to:
+  /// **'No risk signals found'**
+  String get ipnetNoRisks;
+
+  /// No description provided for @ipnetLiveProbe.
+  ///
+  /// In en, this message translates to:
+  /// **'Live probe'**
+  String get ipnetLiveProbe;
+
+  /// No description provided for @ipnetNoteTypeUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'IP type unknown'**
+  String get ipnetNoteTypeUnknown;
+
+  /// No description provided for @ipnetNoteRegMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Registry country differs from location'**
+  String get ipnetNoteRegMismatch;
+
+  /// No description provided for @ipnetNoteLeased.
+  ///
+  /// In en, this message translates to:
+  /// **'Leased address range'**
+  String get ipnetNoteLeased;
+
+  /// No description provided for @ipnetDnsMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Match'**
+  String get ipnetDnsMatch;
+
+  /// No description provided for @ipnetDnsMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Mismatch'**
+  String get ipnetDnsMismatch;
+
+  /// No description provided for @ipnetDnsScopeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Probed through the current system or proxy DNS path'**
+  String get ipnetDnsScopeHint;
+
+  /// No description provided for @ipnetOpenWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Open on ipnet.coffee ↗'**
+  String get ipnetOpenWeb;
+
+  /// No description provided for @sortByTestResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by test result'**
+  String get sortByTestResult;
+
+  /// No description provided for @cancelSortByTestResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset test result sort'**
+  String get cancelSortByTestResult;
+
+  /// No description provided for @ipRiskShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Risk {score}%'**
+  String ipRiskShort(int score);
+
+  /// No description provided for @ipnetScoreShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Score {score}'**
+  String ipnetScoreShort(int score);
+
+  /// No description provided for @ipnetNativeShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Native'**
+  String get ipnetNativeShort;
+
+  /// No description provided for @ipnetPlatformScores.
+  ///
+  /// In en, this message translates to:
+  /// **'Platform suitability'**
+  String get ipnetPlatformScores;
+
+  /// No description provided for @ipnetRegionSupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Region supported'**
+  String get ipnetRegionSupported;
+
+  /// No description provided for @ipnetRegionUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Region unsupported'**
+  String get ipnetRegionUnsupported;
+
+  /// No description provided for @ipnetPurityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'IP purity'**
+  String get ipnetPurityLabel;
 }
 
 class _AppLocalizationsDelegate

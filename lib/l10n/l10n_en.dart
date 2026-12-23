@@ -5479,4 +5479,263 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get ipnetQuery => 'IP lookup';
+
+  @override
+  String get ipnetClaude => 'Claude AI IP check';
+
+  @override
+  String get ipnetScore => 'IP score';
+
+  @override
+  String get ipnetGpt => 'GPT check';
+
+  @override
+  String get ipnetConnectivity => 'Connectivity';
+
+  @override
+  String get ipnetDnsLeak => 'DNS leak';
+
+  @override
+  String get ipnetBlacklist => 'Blacklist';
+
+  @override
+  String get ipnetFactors => 'Score factors';
+
+  @override
+  String get ipnetNetwork => 'Network';
+
+  @override
+  String get ipnetReasons => 'Reasons';
+
+  @override
+  String get ipnetNameserver => 'Resolver';
+
+  @override
+  String get ipnetVerdictOk => 'No obvious issue';
+
+  @override
+  String get ipnetVerdictRisky => 'Needs attention';
+
+  @override
+  String get ipnetVerdictBlocked => 'Unavailable';
+
+  @override
+  String get ipnetScoreVeryClean => 'Very clean';
+
+  @override
+  String get ipnetScoreClean => 'Clean';
+
+  @override
+  String get ipnetScoreFair => 'Fair';
+
+  @override
+  String get ipnetScorePoor => 'Poor';
+
+  @override
+  String get ipnetScoreHighRisk => 'High risk';
+
+  @override
+  String get ipnetDnsUnknown => 'Could not compare resolvers with the exit';
+
+  @override
+  String get ipnetConnectivityUnavailable =>
+      'The connectivity check did not run';
+
+  @override
+  String get ipnetHolder => 'Registrant';
+
+  @override
+  String get ipnetOperator => 'Operator';
+
+  @override
+  String get ipnetPtr => 'Reverse DNS';
+
+  @override
+  String get ipnetFlagProxy => 'Proxy';
+
+  @override
+  String get ipnetFlagVpn => 'VPN';
+
+  @override
+  String get ipnetFlagTor => 'Tor';
+
+  @override
+  String get ipnetFlagDatacenter => 'Datacenter';
+
+  @override
+  String get ipnetFlagMobile => 'Mobile';
+
+  @override
+  String get ipnetTypeResidential => 'Residential';
+
+  @override
+  String get ipnetTypeMobile => 'Mobile';
+
+  @override
+  String get ipnetTypeDatacenter => 'Datacenter';
+
+  @override
+  String get ipnetTypeVpn => 'VPN';
+
+  @override
+  String get ipnetTypeProxy => 'Proxy';
+
+  @override
+  String get ipnetTypeTor => 'Tor';
+
+  @override
+  String get ipnetDisposition => 'Findings';
+
+  @override
+  String get ipnetNetworkPass => 'No network issue';
+
+  @override
+  String get ipnetNetworkRisk => 'Network risk signals';
+
+  @override
+  String get ipnetNetworkRegion => 'Region not supported';
+
+  @override
+  String get ipnetNetworkUnknown => 'Not enough data';
+
+  @override
+  String get ipnetReasonRegion => 'Region not supported';
+
+  @override
+  String get ipnetReasonTor => 'Tor exit';
+
+  @override
+  String get ipnetReasonDatacenter => 'Datacenter IP';
+
+  @override
+  String get ipnetReasonBlacklist => 'On a blacklist';
+
+  @override
+  String get ipnetReasonProxy => 'Proxy detected';
+
+  @override
+  String get ipnetReasonProxySuspected => 'Proxy suspected';
+
+  @override
+  String get ipnetReasonVpn => 'VPN range';
+
+  @override
+  String get ipnetReasonTimezone => 'Time zone differs from the IP';
+
+  @override
+  String get ipnetReasonLanguage => 'Language differs from the IP region';
+
+  @override
+  String get ipnetReasonCnOwned => 'Run by a mainland China company';
+
+  @override
+  String get ipnetDnsLeakFound => 'A resolver is outside the exit country';
+
+  @override
+  String get ipnetDnsNoLeak => 'Resolvers match the exit country';
+
+  @override
+  String get ipnetDnsIncomplete => 'The DNS test did not finish';
+
+  @override
+  String get ipnetProperty => 'IP property';
+
+  @override
+  String get ipnetNative => 'Native IP';
+
+  @override
+  String get ipnetBroadcast => 'Broadcast IP';
+
+  @override
+  String get ipnetLeased => 'Leased IP';
+
+  @override
+  String get ipnetFlagCnOwned => 'CN-owned';
+
+  @override
+  String get ipnetAsName => 'AS name';
+
+  @override
+  String get ipnetNetName => 'Net name';
+
+  @override
+  String get ipnetRegistryCountry => 'Registered in';
+
+  @override
+  String get ipnetRegistrySection => 'Location & registry';
+
+  @override
+  String get ipnetDataIncomplete =>
+      'Some sources did not reply; results may be incomplete';
+
+  @override
+  String get ipnetTierFatal => 'Fatal';
+
+  @override
+  String get ipnetTierImpact => 'Impact';
+
+  @override
+  String get ipnetTierHint => 'Hint';
+
+  @override
+  String get ipnetNoRisks => 'No risk signals found';
+
+  @override
+  String get ipnetLiveProbe => 'Live probe';
+
+  @override
+  String get ipnetNoteTypeUnknown => 'IP type unknown';
+
+  @override
+  String get ipnetNoteRegMismatch => 'Registry country differs from location';
+
+  @override
+  String get ipnetNoteLeased => 'Leased address range';
+
+  @override
+  String get ipnetDnsMatch => 'Match';
+
+  @override
+  String get ipnetDnsMismatch => 'Mismatch';
+
+  @override
+  String get ipnetDnsScopeHint =>
+      'Probed through the current system or proxy DNS path';
+
+  @override
+  String get ipnetOpenWeb => 'Open on ipnet.coffee ↗';
+
+  @override
+  String get sortByTestResult => 'Sort by test result';
+
+  @override
+  String get cancelSortByTestResult => 'Reset test result sort';
+
+  @override
+  String ipRiskShort(int score) {
+    return 'Risk $score%';
+  }
+
+  @override
+  String ipnetScoreShort(int score) {
+    return 'Score $score';
+  }
+
+  @override
+  String get ipnetNativeShort => 'Native';
+
+  @override
+  String get ipnetPlatformScores => 'Platform suitability';
+
+  @override
+  String get ipnetRegionSupported => 'Region supported';
+
+  @override
+  String get ipnetRegionUnsupported => 'Region unsupported';
+
+  @override
+  String get ipnetPurityLabel => 'IP purity';
 }

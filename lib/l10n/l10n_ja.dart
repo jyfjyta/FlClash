@@ -5237,4 +5237,260 @@ class AppLocalizationsJa extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get ipnetQuery => 'IP照会';
+
+  @override
+  String get ipnetClaude => 'Claude AI IP 検出';
+
+  @override
+  String get ipnetScore => 'IPスコア';
+
+  @override
+  String get ipnetGpt => 'GPT 検出';
+
+  @override
+  String get ipnetConnectivity => '接続';
+
+  @override
+  String get ipnetDnsLeak => 'DNS 漏洩';
+
+  @override
+  String get ipnetBlacklist => 'ブラックリスト';
+
+  @override
+  String get ipnetFactors => '減点';
+
+  @override
+  String get ipnetNetwork => 'ネットワーク';
+
+  @override
+  String get ipnetReasons => '理由';
+
+  @override
+  String get ipnetNameserver => 'リゾルバ';
+
+  @override
+  String get ipnetVerdictOk => '目立った問題なし';
+
+  @override
+  String get ipnetVerdictRisky => '注意が必要';
+
+  @override
+  String get ipnetVerdictBlocked => '利用できない';
+
+  @override
+  String get ipnetScoreVeryClean => '非常にクリーン';
+
+  @override
+  String get ipnetScoreClean => 'クリーン';
+
+  @override
+  String get ipnetScoreFair => '普通';
+
+  @override
+  String get ipnetScorePoor => '低い';
+
+  @override
+  String get ipnetScoreHighRisk => '高リスク';
+
+  @override
+  String get ipnetDnsUnknown => 'リゾルバと出口を比較できない';
+
+  @override
+  String get ipnetConnectivityUnavailable => '接続確認を実行できなかった';
+
+  @override
+  String get ipnetHolder => '登録者';
+
+  @override
+  String get ipnetOperator => '運用者';
+
+  @override
+  String get ipnetPtr => '逆引き';
+
+  @override
+  String get ipnetFlagProxy => 'プロキシ';
+
+  @override
+  String get ipnetFlagVpn => 'VPN';
+
+  @override
+  String get ipnetFlagTor => 'Tor';
+
+  @override
+  String get ipnetFlagDatacenter => 'データセンター';
+
+  @override
+  String get ipnetFlagMobile => 'モバイル';
+
+  @override
+  String get ipnetTypeResidential => '住宅';
+
+  @override
+  String get ipnetTypeMobile => 'モバイル';
+
+  @override
+  String get ipnetTypeDatacenter => 'データセンター';
+
+  @override
+  String get ipnetTypeVpn => 'VPN';
+
+  @override
+  String get ipnetTypeProxy => 'プロキシ';
+
+  @override
+  String get ipnetTypeTor => 'Tor';
+
+  @override
+  String get ipnetDisposition => '検出内容';
+
+  @override
+  String get ipnetNetworkPass => 'ネットワークに問題なし';
+
+  @override
+  String get ipnetNetworkRisk => 'ネットワークにリスク信号';
+
+  @override
+  String get ipnetNetworkRegion => '地域が非対応';
+
+  @override
+  String get ipnetNetworkUnknown => 'データ不足';
+
+  @override
+  String get ipnetReasonRegion => '地域が非対応';
+
+  @override
+  String get ipnetReasonTor => 'Tor 出口';
+
+  @override
+  String get ipnetReasonDatacenter => 'データセンター IP';
+
+  @override
+  String get ipnetReasonBlacklist => 'ブラックリスト掲載';
+
+  @override
+  String get ipnetReasonProxy => 'プロキシを検出';
+
+  @override
+  String get ipnetReasonProxySuspected => 'プロキシの疑い';
+
+  @override
+  String get ipnetReasonVpn => 'VPN 帯域';
+
+  @override
+  String get ipnetReasonTimezone => 'タイムゾーンが IP と不一致';
+
+  @override
+  String get ipnetReasonLanguage => '言語が IP の地域と不一致';
+
+  @override
+  String get ipnetReasonCnOwned => '中国本土の企業が運用';
+
+  @override
+  String get ipnetDnsLeakFound => '出口と異なる国のリゾルバがある';
+
+  @override
+  String get ipnetDnsNoLeak => 'リゾルバは出口と同じ国';
+
+  @override
+  String get ipnetDnsIncomplete => 'DNS 検査が完了していない';
+
+  @override
+  String get ipnetProperty => 'IP 属性';
+
+  @override
+  String get ipnetNative => 'ネイティブ IP';
+
+  @override
+  String get ipnetBroadcast => 'ブロードキャスト IP';
+
+  @override
+  String get ipnetLeased => 'リース IP';
+
+  @override
+  String get ipnetFlagCnOwned => '中国資本運用';
+
+  @override
+  String get ipnetAsName => 'AS 名';
+
+  @override
+  String get ipnetNetName => 'ネット名';
+
+  @override
+  String get ipnetRegistryCountry => '登録国';
+
+  @override
+  String get ipnetRegistrySection => '所在地と登録情報';
+
+  @override
+  String get ipnetDataIncomplete => '一部のデータソースが応答しなかったため、結果が不完全な場合があります';
+
+  @override
+  String get ipnetTierFatal => '致命的';
+
+  @override
+  String get ipnetTierImpact => '影響';
+
+  @override
+  String get ipnetTierHint => 'ヒント';
+
+  @override
+  String get ipnetNoRisks => 'リスク信号は見つかりませんでした';
+
+  @override
+  String get ipnetLiveProbe => '実測プローブ';
+
+  @override
+  String get ipnetNoteTypeUnknown => 'IP 種別が不明';
+
+  @override
+  String get ipnetNoteRegMismatch => '登録国と所在地が不一致';
+
+  @override
+  String get ipnetNoteLeased => 'リース帯域の可能性';
+
+  @override
+  String get ipnetDnsMatch => '一致';
+
+  @override
+  String get ipnetDnsMismatch => '不一致';
+
+  @override
+  String get ipnetDnsScopeHint => '現在のシステムまたはプロキシの DNS 経路で検出';
+
+  @override
+  String get ipnetOpenWeb => 'ipnet.coffee で開く ↗';
+
+  @override
+  String get sortByTestResult => 'テスト結果で並べ替え';
+
+  @override
+  String get cancelSortByTestResult => 'テスト結果の並べ替えを解除';
+
+  @override
+  String ipRiskShort(int score) {
+    return 'リスク $score%';
+  }
+
+  @override
+  String ipnetScoreShort(int score) {
+    return 'スコア $score';
+  }
+
+  @override
+  String get ipnetNativeShort => 'ネイティブ';
+
+  @override
+  String get ipnetPlatformScores => 'プラットフォーム適合度';
+
+  @override
+  String get ipnetRegionSupported => '対応地域';
+
+  @override
+  String get ipnetRegionUnsupported => '非対応地域';
+
+  @override
+  String get ipnetPurityLabel => 'IP クリーン度';
 }

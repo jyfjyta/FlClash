@@ -3,8 +3,10 @@ import 'dart:math';
 
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/enum/enum.dart';
+import 'package:fl_clash/features/ip_quality/node_report_sort.dart';
 import 'package:fl_clash/models/common.dart';
 import 'package:fl_clash/providers/providers.dart';
+import 'package:fl_clash/providers/proxycheck_report.dart';
 import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -82,9 +84,22 @@ class ProxiesTabViewState extends ConsumerState<ProxiesTabView>
     if (group == null || controller == null) {
       return;
     }
+    final isSorted = ref.read(groupTestResultSortProvider).contains(group.name);
+    final proxies = isSorted
+        ? sortProxiesByTestResult(
+            proxies: group.all,
+            reports: ref.read(nodeReportsProvider),
+            source: ref.read(appSettingProvider).outboundReportSource,
+            delays:
+                ref.read(delayDataSourceProvider)[ref.read(
+                  realTestUrlProvider(group.testUrl),
+                )] ??
+                const {},
+          )
+        : group.all;
     final cardType = ref.read(proxiesTabStateProvider).proxyCardType;
     final rowOffset = selectedRowOffset(
-      proxies: group.all,
+      proxies: proxies,
       selectedProxyName: ref.read(selectedProxyNameProvider(group.name)),
       columns: _columns,
       rowExtent: getRowExtent(cardType),
@@ -252,7 +267,26 @@ class ProxyGroupView extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final proxies = group.all;
+    final isSorted = ref.watch(
+      groupTestResultSortProvider.select((state) => state.contains(group.name)),
+    );
+    final proxies = isSorted && group.all.length >= 2
+        ? sortProxiesByTestResult(
+            proxies: group.all,
+            reports: ref.watch(nodeReportsProvider),
+            source: ref.watch(
+              appSettingProvider.select((state) => state.outboundReportSource),
+            ),
+            delays:
+                ref.watch(
+                  delayDataSourceProvider.select(
+                    (state) =>
+                        state[ref.watch(realTestUrlProvider(group.testUrl))],
+                  ),
+                ) ??
+                const {},
+          )
+        : group.all;
     return Scrollbar(
       controller: controller,
       thumbVisibility: true,

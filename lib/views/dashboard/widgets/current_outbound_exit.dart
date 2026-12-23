@@ -3,9 +3,13 @@ import 'dart:typed_data';
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/features/features.dart';
+import 'package:fl_clash/features/ip_quality/ipnet_report.dart';
 import 'package:fl_clash/features/ip_quality/labels.dart';
+import 'package:fl_clash/l10n/l10n.dart';
 import 'package:fl_clash/models/models.dart';
+import 'package:fl_clash/providers/ipnet_report.dart';
 import 'package:fl_clash/providers/providers.dart';
+import 'package:fl_clash/providers/proxycheck_report.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
 import 'package:fl_clash/views/dashboard/layout.dart';
 import 'package:fl_clash/views/dashboard/style.dart';
@@ -68,6 +72,7 @@ class OutboundExitRow extends StatelessWidget {
     required this.badgeSize,
     required this.ipStyle,
     required this.large,
+    this.showScore = true,
   });
 
   final IpInfo? info;
@@ -81,6 +86,7 @@ class OutboundExitRow extends StatelessWidget {
   final double badgeSize;
   final AppTextStyle ipStyle;
   final bool large;
+  final bool showScore;
 
   @override
   Widget build(BuildContext context) {
@@ -151,7 +157,13 @@ class OutboundExitRow extends StatelessWidget {
                   ),
                 )
               else
-                _IpChips(quality: quality, loading: loading, large: large),
+                _IpChips(
+                  quality: quality,
+                  loading: loading,
+                  large: large,
+                  ip: info?.ip,
+                  showScore: showScore,
+                ),
             ],
           ),
         ),
@@ -182,11 +194,15 @@ class _IpChips extends StatelessWidget {
     required this.quality,
     required this.loading,
     required this.large,
+    this.ip,
+    this.showScore = true,
   });
 
   final IpQuality? quality;
   final bool loading;
   final bool large;
+  final String? ip;
+  final bool showScore;
 
   @override
   Widget build(BuildContext context) {
@@ -210,6 +226,8 @@ class _IpChips extends StatelessWidget {
               ),
               if (quality.level case final level?)
                 _QualityChip(level: level, large: large),
+              if (showScore && ip != null)
+                _ExitScoreChip(ip: ip!, large: large),
             ],
             null when loading => [
               for (var i = 0; i < 2; i++)
@@ -220,11 +238,72 @@ class _IpChips extends StatelessWidget {
                 label: context.appLocalizations.ipTypeUnknown,
                 large: large,
               ),
+              if (showScore && ip != null)
+                _ExitScoreChip(ip: ip!, large: large),
             ],
           },
         ),
       ),
     );
+  }
+}
+
+class _ExitScoreChip extends ConsumerWidget {
+  const _ExitScoreChip({required this.ip, required this.large});
+
+  final String ip;
+  final bool large;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final source = ref.watch(
+      appSettingProvider.select((state) => state.outboundReportSource),
+    );
+    final l = context.appLocalizations;
+    final (String label, DashboardChipTone tone)? badge =
+        source == OutboundReportSource.ipnet
+        ? _ipnetBadge(context, ref, l)
+        : _proxyCheckBadge(ref, l);
+    if (badge == null) return const SizedBox.shrink();
+    return PressRegion(
+      onTap: () => showIpQualitySheet(context, ip: ip),
+      shape: AppShape.full,
+      overlay: PressRegion.focusOverlay,
+      child: DashboardChip(label: badge.$1, tone: badge.$2, large: large),
+    );
+  }
+
+  (String, DashboardChipTone)? _proxyCheckBadge(
+    WidgetRef ref,
+    AppLocalizations l,
+  ) {
+    final risk = ref.watch(proxyReportProvider(ip)).value?.risk;
+    if (risk == null) return null;
+    final tone = risk >= 70
+        ? DashboardChipTone.error
+        : risk >= 40
+        ? DashboardChipTone.warn
+        : DashboardChipTone.ok;
+    return (l.ipRiskShort(risk), tone);
+  }
+
+  (String, DashboardChipTone)? _ipnetBadge(
+    BuildContext context,
+    WidgetRef ref,
+    AppLocalizations l,
+  ) {
+    final locale = ipnetLocaleOf(Localizations.localeOf(context).languageCode);
+    final score = ref
+        .watch(ipnetReportProvider((ip: ip, locale: locale)))
+        .value
+        ?.score;
+    if (score == null) return null;
+    final tone = score >= 75
+        ? DashboardChipTone.ok
+        : score >= 40
+        ? DashboardChipTone.warn
+        : DashboardChipTone.error;
+    return (l.ipnetScoreShort(score), tone);
   }
 }
 

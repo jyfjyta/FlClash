@@ -1,5 +1,7 @@
-import 'package:fl_clash/providers/proxycheck_report.dart';
 import 'package:fl_clash/features/ip_quality/ip_quality_sheet.dart';
+import 'package:fl_clash/features/ip_quality/node_report_sort.dart';
+import 'package:fl_clash/l10n/l10n.dart';
+import 'package:fl_clash/providers/proxycheck_report.dart';
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/models/custom_proxy_names.dart';
@@ -177,16 +179,6 @@ class ProxyCard extends ConsumerWidget {
           );
     return Consumer(
       builder: (context, ref, _) {
-        final check = ref.watch(
-          nodeReportsProvider.select((s) => s[proxy.name]),
-        );
-        final l = context.appLocalizations;
-        final report = check?.report;
-        final label = report != null
-            ? '${report.risk == null ? l.unknown : "${l.ipRiskScore} ${report.risk}%"} · ${detectionSummary(report, l)}'
-            : check?.loading == true
-            ? l.loading
-            : l.pcUnavailable;
         final inUse = ref.watch(
           selectedProxyNameProvider(
             groupName,
@@ -234,63 +226,215 @@ class ProxyCard extends ConsumerWidget {
                 ),
                 const SizedBox(height: 8),
                 details,
-                if (check != null)
-                  GestureDetector(
-                    onTap: check.ip == null
-                        ? null
-                        : () => showIpQualitySheet(context, ip: check.ip!),
-                    child: Tooltip(
-                      message: label,
-                      child: Row(
-                        children: [
-                          if (report?.risk case final risk?) ...[
-                            SizedBox(
-                              width: 22,
-                              child: Row(
-                                children: [
-                                  for (var i = 0; i < 5; i++)
-                                    Expanded(
-                                      child: Padding(
-                                        padding: const EdgeInsets.only(
-                                          right: 1,
-                                        ),
-                                        child: ColoredBox(
-                                          color: i * 20 < risk
-                                              ? riskColor(context, risk)
-                                              : context
-                                                    .colorScheme
-                                                    .onSurface
-                                                    .opacity12,
-                                          child: const SizedBox(height: 6),
-                                        ),
-                                      ),
-                                    ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(width: 4),
-                          ],
-                          Flexible(
-                            child: Text(
-                              label,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: AppTextStyle.caption2
-                                  .of(context, emphasized: report != null)
-                                  .copyWith(
-                                    color: riskColor(context, report?.risk),
-                                  ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
+                _NodeQualityBar(proxyName: proxy.name),
               ],
             ),
           ),
         );
       },
+    );
+  }
+}
+
+class _NodeQualityBar extends ConsumerWidget {
+  const _NodeQualityBar({required this.proxyName});
+
+  final String proxyName;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final check = ref.watch(nodeReportsProvider.select((s) => s[proxyName]));
+    if (check == null) return const SizedBox.shrink();
+    final source = ref.watch(
+      appSettingProvider.select((s) => s.outboundReportSource),
+    );
+    final l = context.appLocalizations;
+    final colors = context.colorScheme;
+    final isIpnet = source == OutboundReportSource.ipnet;
+    final content = isIpnet
+        ? _ipnetBarContent(context, l, colors, check)
+        : _proxyCheckBarContent(context, l, colors, check);
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: check.ip == null
+          ? null
+          : () => showIpQualitySheet(
+              context,
+              ip: check.ip!,
+              proxyName: proxyName,
+            ),
+      child: Tooltip(
+        message: content.tooltip,
+        child: Padding(
+          padding: const EdgeInsets.only(top: 4),
+          child: Row(
+            children: [
+              if (content.segments > 0 && content.color != null) ...[
+                _MiniMeter(
+                  filled: content.segments,
+                  color: content.color!,
+                  trackColor: colors.onSurface.opacity12,
+                ),
+                const SizedBox(width: 5),
+              ],
+              Expanded(
+                child: Text(
+                  content.label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTextStyle.caption2
+                      .of(context, emphasized: content.emphasized)
+                      .toTabular
+                      .copyWith(
+                        color: content.color ?? colors.onSurfaceVariant,
+                      ),
+                ),
+              ),
+              if (content.dots.isNotEmpty) ...[
+                const SizedBox(width: 4),
+                for (final dot in content.dots) ...[
+                  DecoratedBox(
+                    decoration: ShapeDecoration(
+                      color: dot,
+                      shape: AppShape.circle,
+                    ),
+                    child: const SizedBox.square(dimension: 5),
+                  ),
+                  const SizedBox(width: 3),
+                ],
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  _QualityBarData _proxyCheckBarContent(
+    BuildContext context,
+    AppLocalizations l,
+    ColorScheme colors,
+    NodeReport check,
+  ) {
+    final report = check.report;
+    if (report == null) {
+      final text = check.loading ? l.loading : l.pcUnavailable;
+      return (
+        label: text,
+        tooltip: text,
+        color: colors.onSurfaceVariant,
+        segments: 0,
+        emphasized: false,
+        dots: const <Color>[],
+      );
+    }
+    final risk = report.risk;
+    final label =
+        '${risk == null ? l.unknown : l.ipRiskShort(risk)} · ${detectionSummary(report, l)}';
+    return (
+      label: label,
+      tooltip: label,
+      color: riskColor(context, risk),
+      segments: risk == null ? 0 : ((risk + 19) ~/ 20).clamp(1, 5),
+      emphasized: true,
+      dots: const <Color>[],
+    );
+  }
+
+  _QualityBarData _ipnetBarContent(
+    BuildContext context,
+    AppLocalizations l,
+    ColorScheme colors,
+    NodeReport check,
+  ) {
+    final report = check.ipnet;
+    if (report == null) {
+      final text = check.loading ? l.loading : l.pcUnavailable;
+      return (
+        label: text,
+        tooltip: text,
+        color: colors.onSurfaceVariant,
+        segments: 0,
+        emphasized: false,
+        dots: const <Color>[],
+      );
+    }
+    final score = report.score;
+    final typeText = ipnetTypeShort(l, report.type);
+    final parts = <String>[
+      if (score != null) '$score' else l.unknown,
+      if (report.isNative == true) l.ipnetNativeShort,
+      if (typeText.isNotEmpty) typeText,
+    ];
+    final tooltipParts = <String>[
+      if (score != null) l.ipnetScoreShort(score),
+      if (report.isNative == true) l.ipnetNative,
+      if (typeText.isNotEmpty) typeText,
+      if (report.claude != null) 'Claude: ${report.claude!.verdict}',
+      if (report.gpt != null) 'GPT: ${report.gpt!.verdict}',
+    ];
+    Color dotOf(String verdict) => switch (verdict) {
+      'ok' => colors.success,
+      'risky' => colors.warning,
+      'blocked' => colors.error,
+      _ => colors.onSurfaceVariant,
+    };
+    final dots = <Color>[
+      if (report.claude != null) dotOf(report.claude!.verdict),
+      if (report.gpt != null) dotOf(report.gpt!.verdict),
+    ];
+    return (
+      label: parts.join(' · '),
+      tooltip: tooltipParts.join(' · '),
+      color: ipnetScoreColor(context, score),
+      segments: score == null ? 0 : ((score + 19) ~/ 20).clamp(1, 5),
+      emphasized: true,
+      dots: dots,
+    );
+  }
+}
+
+typedef _QualityBarData = ({
+  String label,
+  String tooltip,
+  Color? color,
+  int segments,
+  bool emphasized,
+  List<Color> dots,
+});
+
+class _MiniMeter extends StatelessWidget {
+  const _MiniMeter({
+    required this.filled,
+    required this.color,
+    required this.trackColor,
+  });
+
+  final int filled;
+  final Color color;
+  final Color trackColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 24,
+      child: Row(
+        children: [
+          for (var i = 0; i < 5; i++)
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.only(right: 1),
+                child: DecoratedBox(
+                  decoration: ShapeDecoration(
+                    color: i < filled ? color : trackColor,
+                    shape: AppShape.xs,
+                  ),
+                  child: const SizedBox(height: 5),
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

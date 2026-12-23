@@ -1,5 +1,9 @@
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/common/ip_quality.dart';
+import 'package:fl_clash/enum/enum.dart';
+import 'package:fl_clash/features/ip_quality/ip_quality_text.dart';
+import 'package:fl_clash/features/ip_quality/ipnet_sheet.dart';
+import 'package:fl_clash/features/ip_quality/outbound_source_switch.dart';
 import 'package:fl_clash/features/ip_quality/organization_name.dart';
 import 'package:fl_clash/providers/config.dart';
 import 'package:fl_clash/providers/proxycheck_report.dart';
@@ -14,10 +18,14 @@ import 'package:timezone/data/latest.dart' as zones;
 import 'package:timezone/timezone.dart' as tz;
 import 'package:url_launcher/url_launcher.dart';
 
-Future<void> showIpQualitySheet(BuildContext context, {required String ip}) {
+Future<void> showIpQualitySheet(
+  BuildContext context, {
+  required String ip,
+  String? proxyName,
+}) {
   return showNestedSheet<void>(
     context,
-    builder: (_) => _IpQualitySheet(ip: ip),
+    builder: (_) => _IpQualitySheet(ip: ip, proxyName: proxyName),
   );
 }
 
@@ -102,7 +110,7 @@ String? formatUpdated(Object? raw) {
 }
 
 bool _zonesReady = false;
-String? _localTime(Object? zone) {
+String? formatLocalTime(Object? zone) {
   if (zone is! String) return null;
   if (!_zonesReady) {
     zones.initializeTimeZones();
@@ -121,53 +129,51 @@ String? _localTime(Object? zone) {
 }
 
 class _IpQualitySheet extends ConsumerStatefulWidget {
-  const _IpQualitySheet({required this.ip});
+  const _IpQualitySheet({required this.ip, this.proxyName});
   final String ip;
+  final String? proxyName;
   @override
   ConsumerState<_IpQualitySheet> createState() => _IpQualitySheetState();
 }
 
 class _IpQualitySheetState extends ConsumerState<_IpQualitySheet> {
+  final _ipnetKey = GlobalKey<IpNetBodyState>();
   bool locationTab = false;
+  bool _ipnetLoading = false;
 
   @override
   Widget build(BuildContext context) {
+    final source = ref.watch(
+      appSettingProvider.select((state) => state.outboundReportSource),
+    );
+    final isIpnet = source == OutboundReportSource.ipnet;
     final ip = widget.ip;
     final l = context.appLocalizations;
-    final result = ref.watch(proxyReportProvider(ip));
+    final result = isIpnet ? null : ref.watch(proxyReportProvider(ip));
     final hide = ref.watch(appSettingProvider.select((s) => s.hideIp));
-    final report = result.value;
-    Widget row(String title, Object? value) =>
-        DetailRow(title: title, value: Text(value?.toString() ?? '—'));
-    final network = report?.section('network') ?? {};
-    final place = report?.section('location') ?? {};
-    final currency = place['currency'];
-    final geo = {
-      for (final k in ['country_name', 'region_name', 'city_name'])
-        if (place[k] != null) localizedReportValue(context, place[k]),
-    }.join(' · ');
-    final coords = place['latitude'] is num && place['longitude'] is num
-        ? "${place['latitude']}, ${place['longitude']}"
-        : null;
-    final detections = report?.detections ?? {};
-    final labels = detectionNames(l);
-    String flag(Object? value) => value == true
-        ? l.yes
-        : value == false
-        ? l.no
-        : '—';
-    final code = result.error is ReportFailure
-        ? (result.error as ReportFailure).status
-        : null;
     return Scaffold(
-      title: l.outboundIp,
+      titleWidget: Row(
+        children: [
+          Expanded(
+            child: Text(
+              l.outboundIp,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          const SizedBox(width: 8),
+          const OutboundSourceSwitch(),
+        ],
+      ),
       actions: [
         AppBarActionButton(
           data: IconButtonData(
             glyph: AppGlyphs.refresh,
             tooltip: l.retry,
-            isLoading: result.isLoading,
-            onPressed: () => ref.invalidate(proxyReportProvider(ip)),
+            isLoading: isIpnet ? _ipnetLoading : (result?.isLoading ?? false),
+            onPressed: isIpnet
+                ? () => _ipnetKey.currentState?.refresh()
+                : () => ref.invalidate(proxyReportProvider(ip)),
           ),
         ),
       ],
@@ -177,300 +183,392 @@ class _IpQualitySheetState extends ConsumerState<_IpQualitySheet> {
           bottom: context.bottomInset + 20,
         ),
         children: [
-          if (report == null)
-            generateSection(
-              title: l.pcSummary,
-              items: [
-                row(l.ipAddress, hide ? '*****' : ip),
-                row(l.ipQualitySources, 'proxycheck.io'),
-                row(
-                  l.status,
-                  result.isLoading
-                      ? l.loading
-                      : code == 429
-                      ? l.networkRateLimitedError
-                      : '${l.pcUnavailable}${code == null ? '' : ' (HTTP $code)'}',
-                ),
-              ],
-            )
-          else ...[
-            const SizedBox(height: 12),
-            DecoratedBox(
-              decoration: const ShapeDecoration(
-                color: Color(0xff15283a),
-                shape: AppShape.xl,
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(20),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        const GlyphIcon(
-                          AppGlyphs.locate,
-                          size: 16,
-                          color: Color(0xff82d9d4),
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            l.outboundIp,
-                            style: AppTextStyle.footnote
-                                .of(context)
-                                .copyWith(color: const Color(0xffc8dbdf)),
-                          ),
-                        ),
-                        Text(
-                          'proxycheck.io',
-                          style: AppTextStyle.caption1
-                              .of(context)
-                              .copyWith(color: const Color(0xffc8dbdf)),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      hide ? '*****' : ip,
-                      style: AppTextStyle.title1
-                          .of(context, emphasized: true)
-                          .copyWith(color: const Color(0xfff4f8fa)),
-                    ),
-                    Text(
-                      geo.isEmpty ? '—' : geo,
-                      style: AppTextStyle.footnote
-                          .of(context)
-                          .copyWith(color: const Color(0xffc8dbdf)),
-                    ),
-                    const SizedBox(height: 18),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            l.ipRiskScore,
-                            style: AppTextStyle.subheadline
-                                .of(context)
-                                .copyWith(color: const Color(0xfff4f8fa)),
-                          ),
-                        ),
-                        Text(
-                          report.risk == null ? '—' : '${report.risk}%',
-                          style: AppTextStyle.largeTitle
-                              .of(context, emphasized: true)
-                              .copyWith(color: _meterColor(report.risk)),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 6),
-                    Row(
-                      children: [
-                        for (var n = 0; n < 20; n++)
-                          Expanded(
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 1,
-                              ),
-                              child: Container(
-                                height: 6,
-                                decoration: ShapeDecoration(
-                                  shape: AppShape.xs,
-                                  color: n * 5 < (report.risk ?? 0)
-                                      ? _meterColor(report.risk)
-                                      : const Color(0xff405264),
-                                ),
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            const SizedBox(height: 8),
-            Card(
-              inert: true,
-              padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
-              child: Row(
-                children: [
-                  for (final metric in [
-                    (
-                      l.pcConfidence,
-                      detections['confidence'] == null
-                          ? '—'
-                          : "${detections['confidence']}%",
-                    ),
-                    (l.pcAnonymous, flag(detections['anonymous'])),
-                    (
-                      l.pcDevices,
-                      report
-                              .section('device_estimate')['address']
-                              ?.toString() ??
-                          '—',
-                    ),
-                  ])
-                    Expanded(
-                      child: Column(
-                        children: [
-                          Text(
-                            metric.$2,
-                            style: AppTextStyle.headline.of(context),
-                          ),
-                          Text(
-                            metric.$1,
-                            textAlign: TextAlign.center,
-                            style: AppTextStyle.caption1
-                                .of(context)
-                                .copyWith(
-                                  color: context.colorScheme.onSurfaceVariant,
-                                ),
-                          ),
-                        ],
-                      ),
-                    ),
-                ],
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(4, 20, 4, 9),
-              child: Text(l.pcChecks, style: AppTextStyle.headline.of(context)),
-            ),
-            LayoutBuilder(
-              builder: (context, box) {
-                final columns = box.maxWidth >= 300 ? 3 : 2;
-                return Wrap(
-                  spacing: 6,
-                  runSpacing: 6,
-                  children: [
-                    for (var i = 0; i < labels.length; i++)
-                      SizedBox(
-                        width: (box.maxWidth - 6 * (columns - 1)) / columns,
-                        child: _DetectionChip(
-                          label: labels[i],
-                          value: detections[ProxyReport.flags[i]],
-                          index: i,
-                        ),
-                      ),
-                  ],
-                );
+          if (isIpnet)
+            IpNetBody(
+              key: _ipnetKey,
+              ip: ip,
+              proxyName: widget.proxyName,
+              onLoadingChanged: (value) {
+                if (_ipnetLoading != value) {
+                  setState(() => _ipnetLoading = value);
+                }
               },
-            ),
-            const SizedBox(height: 20),
-            SegmentedControl<bool>(
-              segments: [(false, l.network), (true, l.ipLocation)],
-              value: locationTab,
-              onChanged: (next) => setState(() => locationTab = next),
-            ),
-            if (!locationTab)
-              generateSection(
-                title: l.network,
-                items: [
-                  row(l.ipAsn, network['asn']),
-                  row(
-                    l.pcCompany,
-                    organizationDisplayName(context, network['provider']),
-                  ),
-                  row(
-                    l.ipOrganization,
-                    organizationDisplayName(context, network['organisation']),
-                  ),
-                  row(l.pcRange, network['range']),
-                  row(l.hostname, network['hostname']),
-                  row(
-                    l.networkType,
-                    localizedReportValue(context, network['type']),
-                  ),
-                ],
-              ),
-            if (locationTab)
-              generateSection(
-                title: l.ipLocation,
-                items: [
-                  row(
-                    l.pcCity,
-                    localizedReportValue(context, place['city_name']),
-                  ),
-                  row(
-                    l.pcRegion,
-                    localizedReportValue(context, place['region_name']),
-                  ),
-                  row(
-                    l.pcCountry,
-                    localizedReportValue(context, place['country_name']),
-                  ),
-                  row(
-                    l.pcContinent,
-                    localizedReportValue(context, place['continent_name']),
-                  ),
-                  row(l.pcPostal, place['postal_code']),
-                  row(
-                    l.pcZone,
-                    localizedReportValue(context, place['timezone']),
-                  ),
-                  row(l.pcLocalTime, _localTime(place['timezone'])),
-                  row(
-                    l.pcCurrency,
-                    currency is Map
-                        ? [
-                            localizedReportValue(context, currency['name']),
-                            currency['code'],
-                            currency['symbol'],
-                          ].whereType<String>().join(' · ')
-                        : null,
-                  ),
-                  row(l.pcCoordinates, coords),
-                  if (coords != null)
-                    DecorationListItem(
-                      title: const Text('Google Maps ↗'),
-                      onPressed: () => launchUrl(
-                        Uri.https('www.google.com', '/maps/search/', {
-                          'api': '1',
-                          'query': coords,
-                        }),
-                      ),
-                    ),
-                ],
-              ),
-          ],
-          generateSection(
-            title: l.other,
-            items: [
-              DecorationListItem(
-                title: const Text('ProxyCheck API Key'),
-                onPressed: () async {
-                  final value = await dialogs.showPasswordInput(
-                    title: 'ProxyCheck API Key',
-                  );
-                  if (value == null) return;
-                  if (Platform.isAndroid) {
-                    final preferences = await SharedPreferences.getInstance();
-                    await preferences.setString(
-                      'proxycheck_api_key',
-                      value.trim(),
-                    );
-                  } else {
-                    await saveDesktopProxyCheckKey(value);
-                  }
-                  if (context.mounted) {
-                    ref.invalidate(proxyReportProvider(ip));
-                  }
-                },
-              ),
-              if (report != null)
-                row(l.lastUpdated, formatUpdated(report.data['last_updated'])),
-              DecorationListItem(
-                title: Text(l.hideIp),
-                trailing: Switch(
-                  value: hide,
-                  onChanged: (v) => ref
-                      .read(appSettingProvider.notifier)
-                      .update((s) => s.copyWith(hideIp: v)),
-                ),
-              ),
-            ],
-          ),
+            )
+          else
+            ..._proxyCheckChildren(context, l, ip, result!, hide),
         ],
       ),
+    );
+  }
+
+  List<Widget> _proxyCheckChildren(
+    BuildContext context,
+    AppLocalizations l,
+    String ip,
+    AsyncValue<ProxyReport> result,
+    bool hide,
+  ) {
+    final report = result.value;
+    final code = result.error is ReportFailure
+        ? (result.error as ReportFailure).status
+        : null;
+    return [
+      if (report == null)
+        generateSection(
+          title: l.pcSummary,
+          items: [
+            _pcRow(l.ipAddress, hide ? '*****' : ip),
+            _pcRow(l.ipQualitySources, 'proxycheck.io'),
+            _pcRow(
+              l.status,
+              result.isLoading
+                  ? l.loading
+                  : code == 429
+                  ? l.networkRateLimitedError
+                  : '${l.pcUnavailable}${code == null ? '' : ' (HTTP $code)'}',
+            ),
+          ],
+        )
+      else ...[
+        const SizedBox(height: 12),
+        _buildProxyHeroCard(context, l, ip, hide, report),
+        const SizedBox(height: 8),
+        _buildProxyMetricsCard(context, l, report),
+        _buildProxyChecksSection(context, l, report),
+        const SizedBox(height: 20),
+        SegmentedControl<bool>(
+          segments: [(false, l.network), (true, l.ipLocation)],
+          value: locationTab,
+          onChanged: (next) => setState(() => locationTab = next),
+        ),
+        if (!locationTab)
+          _buildProxyNetworkSection(context, l, report)
+        else
+          _buildProxyLocationSection(context, l, report),
+      ],
+      _buildProxyOtherSection(context, l, ip, hide, report),
+    ];
+  }
+
+  Widget _pcRow(String title, Object? value) =>
+      DetailRow(title: title, value: Text(value?.toString() ?? '—'));
+
+  Widget _buildProxyHeroCard(
+    BuildContext context,
+    AppLocalizations l,
+    String ip,
+    bool hide,
+    ProxyReport report,
+  ) {
+    final place = report.section('location');
+    final geo = {
+      for (final k in ['country_name', 'region_name', 'city_name'])
+        if (place[k] != null) localizedReportValue(context, place[k]),
+    }.join(' · ');
+    return DecoratedBox(
+      decoration: const ShapeDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xff122334), Color(0xff1b354e)],
+        ),
+        shape: AppShape.xl,
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                const GlyphIcon(
+                  AppGlyphs.locate,
+                  size: 16,
+                  color: Color(0xff82d9d4),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    widget.proxyName == null
+                        ? l.outboundIp
+                        : '${widget.proxyName!} · ${l.outboundIp}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyle.footnote
+                        .of(context)
+                        .copyWith(color: const Color(0xffc8dbdf)),
+                  ),
+                ),
+                Text(
+                  'proxycheck.io',
+                  style: AppTextStyle.caption1
+                      .of(context)
+                      .copyWith(color: const Color(0xffc8dbdf)),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            PressRegion(
+              onTap: hide ? null : () => dialogs.copy(ip),
+              shape: AppShape.xs,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Flexible(
+                    child: Text(
+                      hide ? IpQualityText.mask : ip,
+                      style: AppTextStyle.title1
+                          .of(context, emphasized: true)
+                          .toTabular
+                          .copyWith(color: const Color(0xfff4f8fa)),
+                    ),
+                  ),
+                  if (!hide) ...[
+                    const SizedBox(width: 8),
+                    const GlyphIcon(
+                      AppGlyphs.copy,
+                      size: 15,
+                      color: Color(0xff8fa8b5),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            Text(
+              geo.isEmpty ? '—' : geo,
+              style: AppTextStyle.footnote
+                  .of(context)
+                  .copyWith(color: const Color(0xffc8dbdf)),
+            ),
+            const SizedBox(height: 18),
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    l.ipRiskScore,
+                    style: AppTextStyle.subheadline
+                        .of(context)
+                        .copyWith(color: const Color(0xfff4f8fa)),
+                  ),
+                ),
+                Text(
+                  report.risk == null ? '—' : '${report.risk}%',
+                  style: AppTextStyle.largeTitle
+                      .of(context, emphasized: true)
+                      .copyWith(color: _meterColor(report.risk)),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            _RiskBar(risk: report.risk),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildProxyMetricsCard(
+    BuildContext context,
+    AppLocalizations l,
+    ProxyReport report,
+  ) {
+    final detections = report.detections;
+    String flag(Object? value) => value == true
+        ? l.yes
+        : value == false
+        ? l.no
+        : '—';
+    final metrics = [
+      (
+        l.pcConfidence,
+        detections['confidence'] == null ? '—' : "${detections['confidence']}%",
+      ),
+      (l.pcAnonymous, flag(detections['anonymous'])),
+      (
+        l.pcDevices,
+        report.section('device_estimate')['address']?.toString() ?? '—',
+      ),
+    ];
+    return Card(
+      inert: true,
+      padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
+      child: Row(
+        children: [
+          for (final metric in metrics)
+            Expanded(
+              child: Column(
+                children: [
+                  Text(metric.$2, style: AppTextStyle.headline.of(context)),
+                  Text(
+                    metric.$1,
+                    textAlign: TextAlign.center,
+                    style: AppTextStyle.caption1
+                        .of(context)
+                        .copyWith(color: context.colorScheme.onSurfaceVariant),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildProxyChecksSection(
+    BuildContext context,
+    AppLocalizations l,
+    ProxyReport report,
+  ) {
+    final labels = detectionNames(l);
+    final detections = report.detections;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(4, 20, 4, 9),
+          child: Text(l.pcChecks, style: AppTextStyle.headline.of(context)),
+        ),
+        WidthBuilder(
+          builder: (context, width) {
+            final columns = width >= 300 ? 3 : 2;
+            return Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                for (var i = 0; i < labels.length; i++)
+                  SizedBox(
+                    width: (width - 6 * (columns - 1)) / columns,
+                    child: _DetectionChip(
+                      label: labels[i],
+                      value: detections[ProxyReport.flags[i]],
+                      index: i,
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
+      ],
+    );
+  }
+
+  Widget _buildProxyNetworkSection(
+    BuildContext context,
+    AppLocalizations l,
+    ProxyReport report,
+  ) {
+    final network = report.section('network');
+    return generateSection(
+      title: l.network,
+      items: [
+        _pcRow(l.ipAsn, network['asn']),
+        _pcRow(
+          l.pcCompany,
+          organizationDisplayName(context, network['provider']),
+        ),
+        _pcRow(
+          l.ipOrganization,
+          organizationDisplayName(context, network['organisation']),
+        ),
+        _pcRow(l.pcRange, network['range']),
+        _pcRow(l.hostname, network['hostname']),
+        _pcRow(l.networkType, localizedReportValue(context, network['type'])),
+      ],
+    );
+  }
+
+  Widget _buildProxyLocationSection(
+    BuildContext context,
+    AppLocalizations l,
+    ProxyReport report,
+  ) {
+    final place = report.section('location');
+    final currency = place['currency'];
+    final coords = place['latitude'] is num && place['longitude'] is num
+        ? "${place['latitude']}, ${place['longitude']}"
+        : null;
+    return generateSection(
+      title: l.ipLocation,
+      items: [
+        _pcRow(l.pcCity, localizedReportValue(context, place['city_name'])),
+        _pcRow(l.pcRegion, localizedReportValue(context, place['region_name'])),
+        _pcRow(
+          l.pcCountry,
+          localizedReportValue(context, place['country_name']),
+        ),
+        _pcRow(
+          l.pcContinent,
+          localizedReportValue(context, place['continent_name']),
+        ),
+        _pcRow(l.pcPostal, place['postal_code']),
+        _pcRow(l.pcZone, localizedReportValue(context, place['timezone'])),
+        _pcRow(l.pcLocalTime, formatLocalTime(place['timezone'])),
+        _pcRow(
+          l.pcCurrency,
+          currency is Map
+              ? [
+                  localizedReportValue(context, currency['name']),
+                  currency['code'],
+                  currency['symbol'],
+                ].whereType<String>().join(' · ')
+              : null,
+        ),
+        _pcRow(l.pcCoordinates, coords),
+        if (coords != null)
+          DecorationListItem(
+            title: const Text('Google Maps ↗'),
+            onPressed: () => launchUrl(
+              Uri.https('www.google.com', '/maps/search/', {
+                'api': '1',
+                'query': coords,
+              }),
+              mode: LaunchMode.externalApplication,
+            ),
+          ),
+      ],
+    );
+  }
+
+  Widget _buildProxyOtherSection(
+    BuildContext context,
+    AppLocalizations l,
+    String ip,
+    bool hide,
+    ProxyReport? report,
+  ) {
+    return generateSection(
+      title: l.other,
+      items: [
+        DecorationListItem(
+          title: const Text('ProxyCheck API Key'),
+          onPressed: () async {
+            final value = await dialogs.showPasswordInput(
+              title: 'ProxyCheck API Key',
+            );
+            if (value == null) return;
+            if (Platform.isAndroid) {
+              final preferences = await SharedPreferences.getInstance();
+              await preferences.setString('proxycheck_api_key', value.trim());
+            } else {
+              await saveDesktopProxyCheckKey(value);
+            }
+            if (context.mounted) {
+              ref.invalidate(proxyReportProvider(ip));
+            }
+          },
+        ),
+        if (report != null)
+          _pcRow(l.lastUpdated, formatUpdated(report.data['last_updated'])),
+        DecorationListItem(
+          title: Text(l.hideIp),
+          trailing: Switch(
+            value: hide,
+            onChanged: (v) => ref
+                .read(appSettingProvider.notifier)
+                .update((s) => s.copyWith(hideIp: v)),
+          ),
+        ),
+      ],
     );
   }
 }
@@ -481,6 +579,35 @@ Color _meterColor(int? risk) => switch (risk) {
   >= 40 => const Color(0xffffbd66),
   _ => const Color(0xff71debb),
 };
+
+class _RiskBar extends StatelessWidget {
+  const _RiskBar({required this.risk});
+
+  final int? risk;
+
+  @override
+  Widget build(BuildContext context) {
+    final active = _meterColor(risk);
+    final value = risk ?? 0;
+    return Row(
+      children: [
+        for (var n = 0; n < 20; n++)
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 1),
+              child: Container(
+                height: 6,
+                decoration: ShapeDecoration(
+                  shape: AppShape.xs,
+                  color: n * 5 < value ? active : const Color(0xff405264),
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
 
 class _DetectionChip extends StatelessWidget {
   const _DetectionChip({

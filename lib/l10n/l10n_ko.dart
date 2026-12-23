@@ -5323,4 +5323,260 @@ class AppLocalizationsKo extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get ipnetQuery => 'IP 조회';
+
+  @override
+  String get ipnetClaude => 'Claude AI IP 검사';
+
+  @override
+  String get ipnetScore => 'IP 점수';
+
+  @override
+  String get ipnetGpt => 'GPT 검사';
+
+  @override
+  String get ipnetConnectivity => '연결';
+
+  @override
+  String get ipnetDnsLeak => 'DNS 유출';
+
+  @override
+  String get ipnetBlacklist => '블랙리스트';
+
+  @override
+  String get ipnetFactors => '감점 항목';
+
+  @override
+  String get ipnetNetwork => '네트워크';
+
+  @override
+  String get ipnetReasons => '이유';
+
+  @override
+  String get ipnetNameserver => '리졸버';
+
+  @override
+  String get ipnetVerdictOk => '뚜렷한 문제 없음';
+
+  @override
+  String get ipnetVerdictRisky => '주의 필요';
+
+  @override
+  String get ipnetVerdictBlocked => '사용할 수 없음';
+
+  @override
+  String get ipnetScoreVeryClean => '매우 깨끗함';
+
+  @override
+  String get ipnetScoreClean => '깨끗함';
+
+  @override
+  String get ipnetScoreFair => '보통';
+
+  @override
+  String get ipnetScorePoor => '나쁨';
+
+  @override
+  String get ipnetScoreHighRisk => '고위험';
+
+  @override
+  String get ipnetDnsUnknown => '리졸버와 출구를 비교할 수 없음';
+
+  @override
+  String get ipnetConnectivityUnavailable => '연결 검사를 실행하지 못함';
+
+  @override
+  String get ipnetHolder => '등록자';
+
+  @override
+  String get ipnetOperator => '운영자';
+
+  @override
+  String get ipnetPtr => '역방향 DNS';
+
+  @override
+  String get ipnetFlagProxy => '프록시';
+
+  @override
+  String get ipnetFlagVpn => 'VPN';
+
+  @override
+  String get ipnetFlagTor => 'Tor';
+
+  @override
+  String get ipnetFlagDatacenter => '데이터센터';
+
+  @override
+  String get ipnetFlagMobile => '모바일';
+
+  @override
+  String get ipnetTypeResidential => '주거용';
+
+  @override
+  String get ipnetTypeMobile => '모바일';
+
+  @override
+  String get ipnetTypeDatacenter => '데이터센터';
+
+  @override
+  String get ipnetTypeVpn => 'VPN';
+
+  @override
+  String get ipnetTypeProxy => '프록시';
+
+  @override
+  String get ipnetTypeTor => 'Tor';
+
+  @override
+  String get ipnetDisposition => '발견 사항';
+
+  @override
+  String get ipnetNetworkPass => '네트워크 문제 없음';
+
+  @override
+  String get ipnetNetworkRisk => '네트워크 위험 신호';
+
+  @override
+  String get ipnetNetworkRegion => '지역 미지원';
+
+  @override
+  String get ipnetNetworkUnknown => '데이터 부족';
+
+  @override
+  String get ipnetReasonRegion => '지역 미지원';
+
+  @override
+  String get ipnetReasonTor => 'Tor 출구';
+
+  @override
+  String get ipnetReasonDatacenter => '데이터센터 IP';
+
+  @override
+  String get ipnetReasonBlacklist => '블랙리스트 등재';
+
+  @override
+  String get ipnetReasonProxy => '프록시 감지';
+
+  @override
+  String get ipnetReasonProxySuspected => '프록시 의심';
+
+  @override
+  String get ipnetReasonVpn => 'VPN 대역';
+
+  @override
+  String get ipnetReasonTimezone => '시간대가 IP와 다름';
+
+  @override
+  String get ipnetReasonLanguage => '언어가 IP 지역과 다름';
+
+  @override
+  String get ipnetReasonCnOwned => '중국 본토 기업이 운영';
+
+  @override
+  String get ipnetDnsLeakFound => '출구와 다른 국가의 리졸버가 있음';
+
+  @override
+  String get ipnetDnsNoLeak => '리졸버가 출구와 같은 국가';
+
+  @override
+  String get ipnetDnsIncomplete => 'DNS 검사가 끝나지 않음';
+
+  @override
+  String get ipnetProperty => 'IP 속성';
+
+  @override
+  String get ipnetNative => '네이티브 IP';
+
+  @override
+  String get ipnetBroadcast => '브로드캐스트 IP';
+
+  @override
+  String get ipnetLeased => '임대 IP';
+
+  @override
+  String get ipnetFlagCnOwned => '중국 자본 운영';
+
+  @override
+  String get ipnetAsName => 'AS 이름';
+
+  @override
+  String get ipnetNetName => '네트워크 이름';
+
+  @override
+  String get ipnetRegistryCountry => '등록 국가';
+
+  @override
+  String get ipnetRegistrySection => '위치 및 등록 정보';
+
+  @override
+  String get ipnetDataIncomplete => '일부 소스에서 응답하지 않아 결과가 불완전할 수 있습니다';
+
+  @override
+  String get ipnetTierFatal => '치명적';
+
+  @override
+  String get ipnetTierImpact => '영향';
+
+  @override
+  String get ipnetTierHint => '참고';
+
+  @override
+  String get ipnetNoRisks => '위험 신호가 없습니다';
+
+  @override
+  String get ipnetLiveProbe => '실시간 프로브';
+
+  @override
+  String get ipnetNoteTypeUnknown => 'IP 유형 알 수 없음';
+
+  @override
+  String get ipnetNoteRegMismatch => '등록 국가가 위치와 다름';
+
+  @override
+  String get ipnetNoteLeased => '임대 대역 가능성';
+
+  @override
+  String get ipnetDnsMatch => '일치';
+
+  @override
+  String get ipnetDnsMismatch => '불일치';
+
+  @override
+  String get ipnetDnsScopeHint => '현재 시스템 또는 프록시 DNS 경로로 탐색';
+
+  @override
+  String get ipnetOpenWeb => 'ipnet.coffee에서 열기 ↗';
+
+  @override
+  String get sortByTestResult => '테스트 결과순 정렬';
+
+  @override
+  String get cancelSortByTestResult => '테스트 결과 정렬 해제';
+
+  @override
+  String ipRiskShort(int score) {
+    return '위험 $score%';
+  }
+
+  @override
+  String ipnetScoreShort(int score) {
+    return '점수 $score';
+  }
+
+  @override
+  String get ipnetNativeShort => '네이티브';
+
+  @override
+  String get ipnetPlatformScores => '플랫폼 적합도';
+
+  @override
+  String get ipnetRegionSupported => '지원 지역';
+
+  @override
+  String get ipnetRegionUnsupported => '미지원 지역';
+
+  @override
+  String get ipnetPurityLabel => 'IP 순수도';
 }

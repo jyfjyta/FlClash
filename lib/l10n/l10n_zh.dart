@@ -5191,4 +5191,260 @@ class AppLocalizationsZh extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get ipnetQuery => 'IP查询';
+
+  @override
+  String get ipnetClaude => 'Claude 检测';
+
+  @override
+  String get ipnetScore => 'IP评分';
+
+  @override
+  String get ipnetGpt => 'GPT 检测';
+
+  @override
+  String get ipnetConnectivity => '网络连通';
+
+  @override
+  String get ipnetDnsLeak => 'DNS泄露';
+
+  @override
+  String get ipnetBlacklist => '黑名单';
+
+  @override
+  String get ipnetFactors => '扣分项';
+
+  @override
+  String get ipnetNetwork => '网络';
+
+  @override
+  String get ipnetReasons => '原因';
+
+  @override
+  String get ipnetNameserver => '解析器';
+
+  @override
+  String get ipnetVerdictOk => '没有明显问题';
+
+  @override
+  String get ipnetVerdictRisky => '需要注意';
+
+  @override
+  String get ipnetVerdictBlocked => '不能用';
+
+  @override
+  String get ipnetScoreVeryClean => '极度纯净';
+
+  @override
+  String get ipnetScoreClean => '纯净';
+
+  @override
+  String get ipnetScoreFair => '一般';
+
+  @override
+  String get ipnetScorePoor => '较差';
+
+  @override
+  String get ipnetScoreHighRisk => '高危';
+
+  @override
+  String get ipnetDnsUnknown => '无法比较解析器和出口';
+
+  @override
+  String get ipnetConnectivityUnavailable => '连通性检测没有跑起来';
+
+  @override
+  String get ipnetHolder => '注册方';
+
+  @override
+  String get ipnetOperator => '使用方';
+
+  @override
+  String get ipnetPtr => '反向解析';
+
+  @override
+  String get ipnetFlagProxy => '代理';
+
+  @override
+  String get ipnetFlagVpn => 'VPN';
+
+  @override
+  String get ipnetFlagTor => 'Tor';
+
+  @override
+  String get ipnetFlagDatacenter => '机房';
+
+  @override
+  String get ipnetFlagMobile => '移动网络';
+
+  @override
+  String get ipnetTypeResidential => '住宅';
+
+  @override
+  String get ipnetTypeMobile => '移动网络';
+
+  @override
+  String get ipnetTypeDatacenter => '机房';
+
+  @override
+  String get ipnetTypeVpn => 'VPN';
+
+  @override
+  String get ipnetTypeProxy => '代理';
+
+  @override
+  String get ipnetTypeTor => 'Tor';
+
+  @override
+  String get ipnetDisposition => '发现问题';
+
+  @override
+  String get ipnetNetworkPass => '网络没有问题';
+
+  @override
+  String get ipnetNetworkRisk => '网络有风险信号';
+
+  @override
+  String get ipnetNetworkRegion => '地区不支持';
+
+  @override
+  String get ipnetNetworkUnknown => '数据不足';
+
+  @override
+  String get ipnetReasonRegion => '地区不支持';
+
+  @override
+  String get ipnetReasonTor => 'Tor 出口';
+
+  @override
+  String get ipnetReasonDatacenter => '机房 IP';
+
+  @override
+  String get ipnetReasonBlacklist => '命中黑名单';
+
+  @override
+  String get ipnetReasonProxy => '检测到代理';
+
+  @override
+  String get ipnetReasonProxySuspected => '疑似代理';
+
+  @override
+  String get ipnetReasonVpn => 'VPN 网段';
+
+  @override
+  String get ipnetReasonTimezone => '时区和 IP 不一致';
+
+  @override
+  String get ipnetReasonLanguage => '语言和 IP 地区不一致';
+
+  @override
+  String get ipnetReasonCnOwned => '由中国大陆公司运营';
+
+  @override
+  String get ipnetDnsLeakFound => '有解析器不在出口所在国家';
+
+  @override
+  String get ipnetDnsNoLeak => '解析器和出口在同一国家';
+
+  @override
+  String get ipnetDnsIncomplete => 'DNS 检测没有完成';
+
+  @override
+  String get ipnetProperty => 'IP 属性';
+
+  @override
+  String get ipnetNative => '原生 IP';
+
+  @override
+  String get ipnetBroadcast => '广播 IP';
+
+  @override
+  String get ipnetLeased => '租用 IP';
+
+  @override
+  String get ipnetFlagCnOwned => '中资运营';
+
+  @override
+  String get ipnetAsName => 'AS 名称';
+
+  @override
+  String get ipnetNetName => '网段名称';
+
+  @override
+  String get ipnetRegistryCountry => '注册地';
+
+  @override
+  String get ipnetRegistrySection => '归属与注册';
+
+  @override
+  String get ipnetDataIncomplete => '部分数据源未返回，结果仅供参考';
+
+  @override
+  String get ipnetTierFatal => '致命';
+
+  @override
+  String get ipnetTierImpact => '影响';
+
+  @override
+  String get ipnetTierHint => '提示';
+
+  @override
+  String get ipnetNoRisks => '未发现风险信号';
+
+  @override
+  String get ipnetLiveProbe => '实时探测';
+
+  @override
+  String get ipnetNoteTypeUnknown => 'IP 类型未知';
+
+  @override
+  String get ipnetNoteRegMismatch => '注册地与实际位置不一致';
+
+  @override
+  String get ipnetNoteLeased => '疑似租用网段';
+
+  @override
+  String get ipnetDnsMatch => '匹配';
+
+  @override
+  String get ipnetDnsMismatch => '跨区';
+
+  @override
+  String get ipnetDnsScopeHint => '基于当前系统或代理 DNS 通道探测';
+
+  @override
+  String get ipnetOpenWeb => '在 ipnet.coffee 中打开 ↗';
+
+  @override
+  String get sortByTestResult => '按测试结果排序';
+
+  @override
+  String get cancelSortByTestResult => '取消按测试结果排序';
+
+  @override
+  String ipRiskShort(int score) {
+    return '风险 $score%';
+  }
+
+  @override
+  String ipnetScoreShort(int score) {
+    return '评分 $score';
+  }
+
+  @override
+  String get ipnetNativeShort => '原生';
+
+  @override
+  String get ipnetPlatformScores => '平台场景评分';
+
+  @override
+  String get ipnetRegionSupported => '地区支持';
+
+  @override
+  String get ipnetRegionUnsupported => '地区不支持';
+
+  @override
+  String get ipnetPurityLabel => 'IP 纯净度';
 }

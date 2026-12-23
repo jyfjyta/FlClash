@@ -1,10 +1,14 @@
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/core/service_probe.dart';
+import 'package:fl_clash/enum/enum.dart';
+import 'package:fl_clash/features/ip_quality/ipnet_report.dart';
 import 'package:fl_clash/features/ip_quality/organization_name.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/ip_quality.dart';
+import 'package:fl_clash/providers/ipnet_report.dart';
 import 'package:fl_clash/providers/outbound_ip.dart';
 import 'package:fl_clash/providers/providers.dart';
+import 'package:fl_clash/providers/proxycheck_report.dart';
 import 'package:fl_clash/providers/routed_probe.dart';
 import 'package:fl_clash/views/dashboard/layout.dart';
 import 'package:fl_clash/views/dashboard/style.dart';
@@ -53,8 +57,18 @@ class _ExitStatusContentState extends ConsumerState<ExitStatusContent> {
 
   void _refresh(String? ip) {
     _probe.refresh(const [routedOutbound]);
-    if (ip != null && ref.read(ipQualityProvider(ip)).hasError) {
+    if (ip == null) return;
+    if (ref.read(ipQualityProvider(ip)).hasError) {
       ref.invalidate(ipQualityProvider(ip));
+    }
+    final source = ref.read(appSettingProvider).outboundReportSource;
+    if (source == OutboundReportSource.ipnet) {
+      final locale = ipnetLocaleOf(
+        Localizations.localeOf(context).languageCode,
+      );
+      ref.invalidate(ipnetReportProvider((ip: ip, locale: locale)));
+    } else {
+      ref.invalidate(proxyReportProvider(ip));
     }
   }
 
@@ -122,6 +136,7 @@ class ExitStatusPreview extends StatelessWidget {
       loading: false,
       checking: false,
       quality: null,
+      showScore: false,
       onRefresh: () {},
     );
   }
@@ -138,6 +153,7 @@ class _ExitColumn extends StatelessWidget {
     required this.loading,
     required this.checking,
     required this.quality,
+    this.showScore = true,
     required this.onRefresh,
   });
 
@@ -150,6 +166,7 @@ class _ExitColumn extends StatelessWidget {
   final bool loading;
   final bool checking;
   final IpQuality? quality;
+  final bool showScore;
   final VoidCallback onRefresh;
 
   @override
@@ -175,6 +192,7 @@ class _ExitColumn extends StatelessWidget {
             badgeSize: metrics.badgeSize,
             ipStyle: metrics.ip,
             large: !density.isDesktop,
+            showScore: showScore,
           ),
           if (density.isDesktop) const Spacer() else const SizedBox(height: 16),
           _Cells(

@@ -1,5 +1,6 @@
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/enum/enum.dart';
+import 'package:fl_clash/features/ip_quality/node_report_sort.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
@@ -162,20 +163,46 @@ class _ProxiesViewState extends ConsumerState<ProxiesView> {
         );
     final picker = widget.picker;
     final primaryAction = _buildPrimaryAction();
+    final currentGroupName = _isTab && !picker
+        ? ref.watch(
+            currentProfileProvider.select((state) => state?.currentGroupName),
+          )
+        : null;
+    final isSortedByResult =
+        currentGroupName != null &&
+        ref.watch(
+          groupTestResultSortProvider.select(
+            (state) => state.contains(currentGroupName),
+          ),
+        );
+    final l = context.appLocalizations;
     return Scaffold(
       isLoading: isLoading || !isInit,
       resizeToAvoidBottomInset: false,
       primaryAction: primaryAction,
       searchActions: [?primaryAction],
       iconActions: [
-        if (_isTab && !picker)
+        if (_isTab && !picker) ...[
           IconButtonData(
             glyph: AppGlyphs.locate,
             onPressed: () {
               _proxiesTabKey.currentState?.scrollToGroupSelected();
             },
-            tooltip: context.appLocalizations.scrollToSelected,
+            tooltip: l.scrollToSelected,
           ),
+          IconButtonData(
+            glyph: AppGlyphs.sort,
+            isSelected: isSortedByResult,
+            onPressed: currentGroupName == null
+                ? null
+                : () => ref
+                      .read(groupTestResultSortProvider.notifier)
+                      .toggle(currentGroupName),
+            tooltip: isSortedByResult
+                ? l.cancelSortByTestResult
+                : l.sortByTestResult,
+          ),
+        ],
       ],
       menuItems: picker ? const [] : _buildMenuItems(context, style),
       title: context.appLocalizations.proxies,

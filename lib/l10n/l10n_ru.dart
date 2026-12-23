@@ -5483,4 +5483,264 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get ipnetQuery => 'Запрос IP';
+
+  @override
+  String get ipnetClaude => 'Проверка IP для Claude AI';
+
+  @override
+  String get ipnetScore => 'Оценка IP';
+
+  @override
+  String get ipnetGpt => 'Проверка GPT';
+
+  @override
+  String get ipnetConnectivity => 'Связь';
+
+  @override
+  String get ipnetDnsLeak => 'Утечка DNS';
+
+  @override
+  String get ipnetBlacklist => 'Чёрный список';
+
+  @override
+  String get ipnetFactors => 'Слагаемые оценки';
+
+  @override
+  String get ipnetNetwork => 'Сеть';
+
+  @override
+  String get ipnetReasons => 'Причины';
+
+  @override
+  String get ipnetNameserver => 'Резолвер';
+
+  @override
+  String get ipnetVerdictOk => 'Явных проблем нет';
+
+  @override
+  String get ipnetVerdictRisky => 'Нужно внимание';
+
+  @override
+  String get ipnetVerdictBlocked => 'Недоступно';
+
+  @override
+  String get ipnetScoreVeryClean => 'Очень чистый';
+
+  @override
+  String get ipnetScoreClean => 'Чистый';
+
+  @override
+  String get ipnetScoreFair => 'Средний';
+
+  @override
+  String get ipnetScorePoor => 'Слабый';
+
+  @override
+  String get ipnetScoreHighRisk => 'Высокий риск';
+
+  @override
+  String get ipnetDnsUnknown => 'Не удалось сравнить резолверы и выход';
+
+  @override
+  String get ipnetConnectivityUnavailable => 'Проверка связи не запустилась';
+
+  @override
+  String get ipnetHolder => 'Регистрант';
+
+  @override
+  String get ipnetOperator => 'Оператор';
+
+  @override
+  String get ipnetPtr => 'Обратный DNS';
+
+  @override
+  String get ipnetFlagProxy => 'Прокси';
+
+  @override
+  String get ipnetFlagVpn => 'VPN';
+
+  @override
+  String get ipnetFlagTor => 'Tor';
+
+  @override
+  String get ipnetFlagDatacenter => 'Датацентр';
+
+  @override
+  String get ipnetFlagMobile => 'Мобильная сеть';
+
+  @override
+  String get ipnetTypeResidential => 'Домашний';
+
+  @override
+  String get ipnetTypeMobile => 'Мобильный';
+
+  @override
+  String get ipnetTypeDatacenter => 'Датацентр';
+
+  @override
+  String get ipnetTypeVpn => 'VPN';
+
+  @override
+  String get ipnetTypeProxy => 'Прокси';
+
+  @override
+  String get ipnetTypeTor => 'Tor';
+
+  @override
+  String get ipnetDisposition => 'Найдено';
+
+  @override
+  String get ipnetNetworkPass => 'Сеть без замечаний';
+
+  @override
+  String get ipnetNetworkRisk => 'Есть сетевые риски';
+
+  @override
+  String get ipnetNetworkRegion => 'Регион не поддерживается';
+
+  @override
+  String get ipnetNetworkUnknown => 'Недостаточно данных';
+
+  @override
+  String get ipnetReasonRegion => 'Регион не поддерживается';
+
+  @override
+  String get ipnetReasonTor => 'Выход Tor';
+
+  @override
+  String get ipnetReasonDatacenter => 'IP датацентра';
+
+  @override
+  String get ipnetReasonBlacklist => 'В чёрном списке';
+
+  @override
+  String get ipnetReasonProxy => 'Обнаружен прокси';
+
+  @override
+  String get ipnetReasonProxySuspected => 'Возможен прокси';
+
+  @override
+  String get ipnetReasonVpn => 'Диапазон VPN';
+
+  @override
+  String get ipnetReasonTimezone => 'Часовой пояс не совпадает с IP';
+
+  @override
+  String get ipnetReasonLanguage => 'Язык не совпадает с регионом IP';
+
+  @override
+  String get ipnetReasonCnOwned =>
+      'Обслуживается компанией из материкового Китая';
+
+  @override
+  String get ipnetDnsLeakFound => 'Резолвер не в стране выхода';
+
+  @override
+  String get ipnetDnsNoLeak => 'Резолверы в стране выхода';
+
+  @override
+  String get ipnetDnsIncomplete => 'Проверка DNS не завершена';
+
+  @override
+  String get ipnetProperty => 'Тип адреса';
+
+  @override
+  String get ipnetNative => 'Нативный IP';
+
+  @override
+  String get ipnetBroadcast => 'Анонсируемый IP';
+
+  @override
+  String get ipnetLeased => 'Арендованный IP';
+
+  @override
+  String get ipnetFlagCnOwned => 'CN-оператор';
+
+  @override
+  String get ipnetAsName => 'Имя AS';
+
+  @override
+  String get ipnetNetName => 'Имя сети';
+
+  @override
+  String get ipnetRegistryCountry => 'Страна реестра';
+
+  @override
+  String get ipnetRegistrySection => 'Геолокация и реестр';
+
+  @override
+  String get ipnetDataIncomplete =>
+      'Некоторые источники не ответили; результаты могут быть неполными';
+
+  @override
+  String get ipnetTierFatal => 'Критично';
+
+  @override
+  String get ipnetTierImpact => 'Влияние';
+
+  @override
+  String get ipnetTierHint => 'Заметка';
+
+  @override
+  String get ipnetNoRisks => 'Сигналов риска не найдено';
+
+  @override
+  String get ipnetLiveProbe => 'Живая проверка';
+
+  @override
+  String get ipnetNoteTypeUnknown => 'Тип IP неизвестен';
+
+  @override
+  String get ipnetNoteRegMismatch =>
+      'Страна реестра отличается от местоположения';
+
+  @override
+  String get ipnetNoteLeased => 'Арендованный диапазон адресов';
+
+  @override
+  String get ipnetDnsMatch => 'Совпадает';
+
+  @override
+  String get ipnetDnsMismatch => 'Другая страна';
+
+  @override
+  String get ipnetDnsScopeHint =>
+      'Проверка через текущий системный или прокси DNS-канал';
+
+  @override
+  String get ipnetOpenWeb => 'Открыть на ipnet.coffee ↗';
+
+  @override
+  String get sortByTestResult => 'Сортировать по результату';
+
+  @override
+  String get cancelSortByTestResult => 'Сбросить сортировку';
+
+  @override
+  String ipRiskShort(int score) {
+    return 'Риск $score%';
+  }
+
+  @override
+  String ipnetScoreShort(int score) {
+    return 'Балл $score';
+  }
+
+  @override
+  String get ipnetNativeShort => 'Натив.';
+
+  @override
+  String get ipnetPlatformScores => 'Оценка по платформам';
+
+  @override
+  String get ipnetRegionSupported => 'Регион поддерживается';
+
+  @override
+  String get ipnetRegionUnsupported => 'Регион не поддерживается';
+
+  @override
+  String get ipnetPurityLabel => 'Чистота IP';
 }

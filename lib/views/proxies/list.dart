@@ -4,13 +4,16 @@ import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/providers.dart';
-import 'package:fl_clash/ui/icons/icons.dart';
+import 'package:fl_clash/features/ip_quality/node_report_sort.dart';
+import 'package:fl_clash/providers/proxycheck_report.dart';
 import 'package:fl_clash/widgets/widgets.dart';
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'card.dart';
 import 'common.dart';
+import 'group_actions.dart';
 import 'unfold.dart';
 
 const _headerInset = 10.0;
@@ -114,9 +117,9 @@ class _GroupListState extends ConsumerState<_GroupList> {
     );
   }
 
-  void _scrollToGroupSelected(Group group) {
+  void _scrollToGroupSelected(Group group, List<Proxy> proxies) {
     final rowOffset = selectedRowOffset(
-      proxies: group.all,
+      proxies: proxies,
       selectedProxyName: ref.read(selectedProxyNameProvider(group.name)),
       columns: _columns,
       rowExtent: getRowExtent(ref.read(proxiesListStateProvider).proxyCardType),
@@ -250,7 +253,7 @@ class _GroupSliver extends ConsumerStatefulWidget {
   final ProxyCardType cardType;
   final double gap;
   final void Function(String groupName) onChange;
-  final ValueChanged<Group> onScrollToSelected;
+  final void Function(Group group, List<Proxy> proxies) onScrollToSelected;
 
   @override
   ConsumerState<_GroupSliver> createState() => _GroupSliverState();
@@ -260,6 +263,7 @@ class _GroupSliverState extends ConsumerState<_GroupSliver>
     with SingleTickerProviderStateMixin {
   Widget? _rows;
   (double, double)? _rowsShape;
+  List<Proxy>? _rowsProxies;
   double _rowExtent = 0;
   late final _controller = AnimationController(
     vsync: this,
@@ -324,8 +328,12 @@ class _GroupSliverState extends ConsumerState<_GroupSliver>
 
   /// Rows past the [count] the unfolding shows stay hidden until it settles,
   /// and build one after another behind the ones it shows.
-  Widget _buildRows(double extent, double unfoldingExtent, int count) {
-    final proxies = widget.group.all;
+  Widget _buildRows(
+    List<Proxy> proxies,
+    double extent,
+    double unfoldingExtent,
+    int count,
+  ) {
     final columns = widget.columns;
     return SliverPadding(
       padding: const EdgeInsets.symmetric(horizontal: _headerInset),
@@ -356,18 +364,43 @@ class _GroupSliverState extends ConsumerState<_GroupSliver>
     );
   }
 
+  List<Proxy> _resolveProxies(bool isSortedByResult) {
+    final sourceProxies = widget.group.all;
+    if (!isSortedByResult || sourceProxies.length < 2) {
+      return sourceProxies;
+    }
+    final reports = ref.watch(nodeReportsProvider);
+    final source = ref.watch(
+      appSettingProvider.select((state) => state.outboundReportSource),
+    );
+    final testUrl = ref.watch(realTestUrlProvider(widget.group.testUrl));
+    final delayMap = ref.watch(
+      delayDataSourceProvider.select((state) => state[testUrl]),
+    );
+    return sortProxiesByTestResult(
+      proxies: sourceProxies,
+      reports: reports,
+      source: source,
+      delays: delayMap ?? const {},
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final groupName = widget.group.name;
     final isExpand = ref.watch(
       unfoldSetProvider.select((state) => state.contains(groupName)),
     );
+    final isSortedByResult = ref.watch(
+      groupTestResultSortProvider.select((state) => state.contains(groupName)),
+    );
+    final proxies = _resolveProxies(isSortedByResult);
     final unfolded = _controller.isCompleted;
     Widget? rows;
-    if (!_controller.isDismissed && widget.group.all.isNotEmpty) {
+    if (!_controller.isDismissed && proxies.isNotEmpty) {
       final extent = getRowExtent(widget.cardType);
       final columns = widget.columns;
-      final rowCount = (widget.group.all.length + columns - 1) ~/ columns;
+      final rowCount = (proxies.length + columns - 1) ~/ columns;
       final visible = min(
         rowCount.toDouble(),
         MediaQuery.sizeOf(context).height / extent,
@@ -375,9 +408,12 @@ class _GroupSliverState extends ConsumerState<_GroupSliver>
       final count = min(rowCount, visible.floor() + 1);
       final unfoldingExtent =
           count * extent + (count == rowCount ? _lastRowGrowth : 0);
-      if (_rows == null || _rowsShape != (extent, unfoldingExtent)) {
-        _rows = _buildRows(extent, unfoldingExtent, count);
+      if (_rows == null ||
+          _rowsShape != (extent, unfoldingExtent) ||
+          !listEquals(_rowsProxies, proxies)) {
+        _rows = _buildRows(proxies, extent, unfoldingExtent, count);
         _rowsShape = (extent, unfoldingExtent);
+        _rowsProxies = proxies;
       }
       if (unfolded) {
         _rowExtent = extent;
@@ -402,6 +438,7 @@ class _GroupSliverState extends ConsumerState<_GroupSliver>
       );
     } else {
       _rows = null;
+      _rowsProxies = null;
     }
     Widget buildHeader({double floating = 0, double lift = 0}) => SizedBox(
       height: listHeaderHeight,
@@ -409,9 +446,11 @@ class _GroupSliverState extends ConsumerState<_GroupSliver>
         enterAnimated: false,
         floating: floating,
         lift: lift,
-        onScrollToSelected: widget.onScrollToSelected,
+        onScrollToSelected: (group) =>
+            widget.onScrollToSelected(group, proxies),
         key: ValueKey(groupName),
         isExpand: isExpand,
+        isSortedByResult: isSortedByResult,
         unfolded: unfolded,
         unfold: _controller,
         group: widget.group,
@@ -504,6 +543,7 @@ class ListHeader extends ConsumerWidget {
   final Function(String groupName) onChange;
   final ValueChanged<Group> onScrollToSelected;
   final bool isExpand;
+  final bool isSortedByResult;
 
   /// Whether the rows have settled under the header, squaring its bottom.
   final bool unfolded;
@@ -528,6 +568,7 @@ class ListHeader extends ConsumerWidget {
     required this.onChange,
     required this.onScrollToSelected,
     required this.isExpand,
+    this.isSortedByResult = false,
     required this.unfolded,
     required this.unfold,
   });
@@ -562,16 +603,22 @@ class ListHeader extends ConsumerWidget {
                 ],
               ),
             ),
-            _GroupActions(
+            GroupActions(
               isExpand: isExpand,
               unfold: unfold,
               isDelayTesting: isDelayTesting,
+              isSortedByResult: isSortedByResult,
               groupType: group.type.name,
               onScrollToSelected: () => onScrollToSelected(group),
               onDelayTest: () {
                 ref
                     .read(proxiesActionProvider.notifier)
                     .delayTestPageGroup(groupName);
+              },
+              onToggleResultSort: () {
+                ref
+                    .read(groupTestResultSortProvider.notifier)
+                    .toggle(groupName);
               },
               onToggle: () {
                 onChange(groupName);
@@ -729,76 +776,6 @@ class _SelectedProxyName extends ConsumerWidget {
       maxLines: 1,
       overflow: TextOverflow.ellipsis,
       style: AppTextStyle.caption1.of(context, emphasized: true).toLight,
-    );
-  }
-}
-
-class _GroupActions extends StatelessWidget {
-  const _GroupActions({
-    required this.isExpand,
-    required this.unfold,
-    required this.isDelayTesting,
-    required this.groupType,
-    required this.onScrollToSelected,
-    required this.onDelayTest,
-    required this.onToggle,
-  });
-
-  final bool isExpand;
-  final Animation<double> unfold;
-  final bool isDelayTesting;
-  final String groupType;
-  final VoidCallback onScrollToSelected;
-  final VoidCallback onDelayTest;
-  final VoidCallback onToggle;
-
-  @override
-  Widget build(BuildContext context) {
-    return TonalButtonTheme(
-      size: TonalButtonSize.compact,
-      child: Row(
-        children: [
-          if (isExpand)
-            TonalButtonGroup(
-              size: TonalButtonSize.compact,
-              children: [
-                IconButton(
-                  tooltip: context.appLocalizations.scrollToSelected,
-                  onPressed: onScrollToSelected,
-                  iconSize: 19,
-                  icon: const GlyphIcon(AppGlyphs.locate),
-                ),
-                IconButton(
-                  tooltip: context.appLocalizations.delayTest,
-                  onPressed: isDelayTesting ? null : onDelayTest,
-                  icon: isDelayTesting
-                      ? const ActivityIndicator(size: 24)
-                      : const GlyphIcon(AppGlyphs.bolt),
-                ),
-              ],
-            )
-          else
-            Text(
-              groupType,
-              style: AppTextStyle.caption1
-                  .of(context, emphasized: true)
-                  .toLight,
-            ),
-          const SizedBox(width: 6),
-          ElasticPress(
-            child: IconButton(
-              tooltip: isExpand
-                  ? context.appLocalizations.showLess
-                  : context.appLocalizations.showMore,
-              onPressed: onToggle,
-              icon: RotationTransition(
-                turns: unfold.drive(UnfoldMotion.chevronTurns),
-                child: const GlyphIcon(Glyphs.caretDown, fill: 1),
-              ),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }
