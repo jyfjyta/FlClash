@@ -16,6 +16,9 @@
 | Windows | ARM64，例如 Snapdragon | `windows-arm64-setup.exe` |
 | macOS | Apple 芯片，例如 M1、M2 | `macos-arm64.dmg` |
 | macOS | Intel 芯片 | `macos-amd64.dmg` |
+| Android | ARM64，适用于多数手机 | `android-arm64.apk` |
+| Android | 32 位 ARM | `android-armv7.apk` |
+| Android | x86_64，例如部分模拟器 | `android-amd64.apk` |
 
 Windows 可在「设置 → 系统 → 关于」查看系统类型，Mac 可在「关于本机」查看芯片或处理器。发行版附带 SHA-256 校验文件。请通过 GitHub 发行页手动更新，目前应用内更新仍使用此前配置的 Gitee 地址。
 
